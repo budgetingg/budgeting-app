@@ -3,112 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Budget Harian</title>
+<title>BudgetKu</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;background:#f6f7fb;color:#111;padding:16px;padding-bottom:90px}
-h1{font-size:22px;margin:4px 0 2px}
-p.sub{color:#666;margin:0 0 16px;font-size:13px}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.row{display:flex;gap:10px}
-.stat{flex:1;text-align:center}
-.stat b{font-size:20px;display:block}
-.stat span{font-size:12px;color:#888}
-.in{color:#16a34a}.out{color:#ef4444}
-label{font-size:12px;color:#666;display:block;margin-top:10px}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:4px;font-size:15px}
-.btn{width:100%;padding:13px;border:0;border-radius:12px;background:#111;color:#fff;font-weight:700;font-size:15px;margin-top:14px}
-.btn2{flex:1;padding:11px;border-radius:10px;border:1px solid #ddd;background:#fff;font-weight:600}
-.btn2.active{background:#111;color:#fff}
-.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #f0f0f0}
-.item:last-child{border:0}
-.item small{color:#888;display:block}
-.del{border:0;background:#fee2e2;color:#dc2626;padding:8px 10px;border-radius:8px}
-#status{font-size:12px;text-align:center;color:#888;margin-top:8px}
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+  body{background:#F6F7FB;padding-bottom:110px;color:#1A1A1A}
+  .header{background:linear-gradient(135deg,#7C5CFF,#00C2A8,#FFB800);padding:22px 18px 70px;color:white;border-radius:0 0 28px 28px}
+  .header h1{font-size:20px}
+  .header p{opacity:.9;font-size:13px;margin-top:4px}
+  .saldo-card{background:white;margin:-50px 16px 0;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+  .saldo-card small{color:#888}
+  .saldo-card h2{font-size:32px;margin:6px 0 2px}
+  .saldo-card span{color:#00A67C;font-weight:700;font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 16px}
+  .mini{background:white;border-radius:16px;padding:14px;box-shadow:0 4px 14px rgba(0,0,0,.05)}
+  .mini b{font-size:15px}
+  .mini.masuk b{color:#00A67C}
+  .mini.keluar b{color:#FF4D6D}
+  .mini small{color:#888;display:block;margin-bottom:4px}
+  .section{margin:18px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+  .section h3{font-size:16px}
+  .section span{background:#EDE9FF;color:#7C5CFF;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .list{margin:0 16px;display:flex;flex-direction:column;gap:10px}
+  .item{background:white;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+  .item-left{display:flex;gap:12px;align-items:center}
+  .icon{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .icon.masuk{background:#D6F8E9}
+  .icon.keluar{background:#FFE3E9}
+  .item small{color:#888;display:block}
+  .item .amt{font-weight:800}
+  .amt.masuk{color:#00A67C}
+  .amt.keluar{color:#FF4D6D}
+  .fab{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#7C5CFF;color:white;border:none;width:60px;height:60px;border-radius:50%;font-size:30px;box-shadow:0 10px 25px rgba(124,92,255,.4);cursor:pointer}
+  .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px 0 16px;border-top:1px solid #eee;font-size:12px;color:#888}
+  .bottom-nav b{color:#7C5CFF}
+  .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center}
+  .modal.open{display:flex}
+  .sheet{background:white;width:100%;border-radius:24px 24px 0 0;padding:20px}
+  .sheet input,.sheet select,.sheet textarea{width:100%;padding:13px;border:1px solid #E5E5E5;border-radius:12px;margin-bottom:10px;font-size:15px}
+  .toggle{display:flex;background:#F0F0F0;border-radius:12px;padding:4px;margin-bottom:12px}
+  .toggle button{flex:1;border:none;padding:10px;border-radius:10px;cursor:pointer}
+  .toggle button.active{background:white;box-shadow:0 2px 8px rgba(0,0,0,.1);font-weight:700}
+  .btn-save{width:100%;background:#7C5CFF;color:white;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:16px}
 </style>
 </head>
 <body>
-<h1>💰 Budget Harian</h1>
-<p class="sub">Tersimpan otomatis di Supabase • Bisa dibuka di HP lain</p>
 
-<div class="card row">
-  <div class="stat"><span>Masuk</span><b class="in" id="totalIn">Rp 0</b></div>
-  <div class="stat"><span>Keluar</span><b class="out" id="totalOut">Rp 0</b></div>
-  <div class="stat"><span>Sisa</span><b id="totalBal">Rp 0</b></div>
+<div class="header">
+  <h1>Halo 👋 BudgetKu</h1>
+  <p>Kelola uang harian & bulanan kamu</p>
 </div>
 
-<div class="card">
-  <b>Tambah Transaksi</b>
-  <div class="row" style="margin-top:10px">
-    <button class="btn2 active" id="btnIn" onclick="setTipe('masuk')">⬆️ Masuk</button>
-    <button class="btn2" id="btnOut" onclick="setTipe('keluar')">⬇️ Keluar</button>
+<div class="saldo-card">
+  <small>Sisa Uang Bulan Ini</small>
+  <h2 id="saldoBulan">Rp 0</h2>
+  <span id="infoBulan">Memuat...</span>
+</div>
+
+<div class="grid">
+  <div class="mini masuk"><small>⬆️ Masuk Hari Ini</small><b id="masukHari">Rp 0</b></div>
+  <div class="mini keluar"><small>⬇️ Keluar Hari Ini</small><b id="keluarHari">Rp 0</b></div>
+  <div class="mini masuk"><small>📅 Masuk Bulan Ini</small><b id="masukBulan">Rp 0</b></div>
+  <div class="mini keluar"><small>📅 Keluar Bulan Ini</small><b id="keluarBulan">Rp 0</b></div>
+</div>
+
+<div class="section"><h3>Transaksi Terakhir</h3><span id="countTx">0 transaksi</span></div>
+<div class="list" id="listTx"></div>
+
+<button class="fab" onclick="openModal()">+</button>
+
+<div class="bottom-nav"><div><b>🏠 Beranda</b></div><div>📊 Laporan</div><div>👤 Profil</div></div>
+
+<div class="modal" id="modal">
+  <div class="sheet">
+    <h3 style="margin-bottom:12px">Tambah Transaksi</h3>
+    <div class="toggle">
+      <button id="btnKeluar" class="active" onclick="setTipe('pengeluaran')">Pengeluaran</button>
+      <button id="btnMasuk" onclick="setTipe('pemasukan')">Pemasukan</button>
+    </div>
+    <input type="number" id="jumlah" placeholder="Jumlah, contoh 50000">
+    <input type="date" id="tanggal">
+    <input type="text" id="kategori" placeholder="Kategori, contoh Makan / Gaji">
+    <input type="text" id="keterangan" placeholder="Keterangan singkat">
+    <textarea id="catatan" placeholder="Catatan... misal: makan siang sama temen"></textarea>
+    <button class="btn-save" onclick="save()">Simpan</button>
+    <button onclick="closeModal()" style="width:100%;border:none;background:none;padding:12px;color:#888">Batal</button>
   </div>
-  <label>Tanggal</label><input type="date" id="tanggal">
-  <label>Kategori</label>
-  <select id="kategori">
-    <option>Makan</option><option>Transport</option><option>Jajan</option><option>Belanja</option><option>Gaji</option><option>Lainnya</option>
-  </select>
-  <label>Keterangan</label><input type="text" id="keterangan" placeholder="cth: Nasi padang">
-  <label>Jumlah (Rp)</label><input type="number" id="jumlah" placeholder="50000" inputmode="numeric">
-  <button class="btn" onclick="simpan()">+ Simpan</button>
-  <div id="status">Menghubungkan...</div>
-</div>
-
-<div class="card">
-  <b>Riwayat</b>
-  <div id="list">Memuat...</div>
 </div>
 
 <script>
 const SUPABASE_URL = "https://qlsdbajjzznlmkxbrvcr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_HPvHkGjq5HBxkaaqoOGt6w_5tqffUVp";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-let tipe = 'masuk';
-document.getElementById('tanggal').valueAsDate = new Date();
-
-function setTipe(t){
-  tipe = t;
-  document.getElementById('btnIn').classList.toggle('active', t==='masuk');
-  document.getElementById('btnOut').classList.toggle('active', t==='keluar');
-}
-function rupiah(n){ return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
+let tipeAktif = 'pengeluaran';
+function setTipe(t){ tipeAktif=t; document.getElementById('btnKeluar').classList.toggle('active',t==='pengeluaran'); document.getElementById('btnMasuk').classList.toggle('active',t==='pemasukan'); }
+function openModal(){ document.getElementById('modal').classList.add('open'); document.getElementById('tanggal').value = new Date().toISOString().slice(0,10); }
+function closeModal(){ document.getElementById('modal').classList.remove('open'); }
+function formatRp(n){ return 'Rp ' + Number(n||0).toLocaleString('id-ID'); }
 
 async function load(){
-  const { data, error } = await supabaseClient.from('budget').select('*').order('tanggal',{ascending:false}).order('id',{ascending:false});
-  if(error){ document.getElementById('status').textContent = 'Error: ' + error.message; return; }
-  document.getElementById('status').textContent = 'Terhubung • ' + data.length + ' transaksi';
-  let masuk=0, keluar=0, html='';
-  if(data.length===0) html='<p style="color:#888;font-size:13px">Belum ada transaksi. Tambah di atas ya.</p>';
-  data.forEach(r=>{
-    if(r.tipe==='masuk') masuk+=Number(r.jumlah); else keluar+=Number(r.jumlah);
-    html += `<div class="item"><div><b>${r.keterangan||r.kategori}</b><small>${r.tanggal} • ${r.kategori}</small></div><div style="text-align:right"><b class="${r.tipe==='masuk'?'in':'out'}">${r.tipe==='masuk'?'+':'-'} ${rupiah(r.jumlah)}</b><br><button class="del" onclick="hapus(${r.id})">Hapus</button></div></div>`;
+  const {data} = await supabaseClient.from('budget').select('*').order('tanggal',{ascending:false}).limit(50);
+  if(!data) return;
+  const today = new Date().toISOString().slice(0,10);
+  const thisMonth = today.slice(0,7);
+  let masukHari=0, keluarHari=0, masukBulan=0, keluarBulan=0;
+  data.forEach(d=>{
+    const tgl = (d.tanggal||'').slice(0,10);
+    if(tgl===today){ if(d.tipe==='pemasukan') masukHari+=Number(d.jumlah); else keluarHari+=Number(d.jumlah); }
+    if(tgl.startsWith(thisMonth)){ if(d.tipe==='pemasukan') masukBulan+=Number(d.jumlah); else keluarBulan+=Number(d.jumlah); }
   });
-  document.getElementById('list').innerHTML = html;
-  document.getElementById('totalIn').textContent = rupiah(masuk);
-  document.getElementById('totalOut').textContent = rupiah(keluar);
-  document.getElementById('totalBal').textContent = rupiah(masuk-keluar);
+  document.getElementById('masukHari').innerText = formatRp(masukHari);
+  document.getElementById('keluarHari').innerText = formatRp(keluarHari);
+  document.getElementById('masukBulan').innerText = formatRp(masukBulan);
+  document.getElementById('keluarBulan').innerText = formatRp(keluarBulan);
+  document.getElementById('saldoBulan').innerText = formatRp(masukBulan - keluarBulan);
+  document.getElementById('infoBulan').innerText = `Masuk ${formatRp(masukBulan)} • Keluar ${formatRp(keluarBulan)}`;
+  document.getElementById('countTx').innerText = data.length + ' transaksi';
+  document.getElementById('listTx').innerHTML = data.map(d=>`
+    <div class="item">
+      <div class="item-left">
+        <div class="icon ${d.tipe==='pemasukan'?'masuk':'keluar'}">${d.tipe==='pemasukan'?'⬆️':'⬇️'}</div>
+        <div><b>${d.kategori||d.keterangan||'Transaksi'}</b><small>${d.tanggal?.slice(0,10)} • ${d.catatan||d.keterangan||''}</small></div>
+      </div>
+      <div class="amt ${d.tipe==='pemasukan'?'masuk':'keluar'}">${d.tipe==='pemasukan'?'+':'-'}${formatRp(d.jumlah)}</div>
+    </div>`).join('');
 }
 
-async function simpan(){
-  const tanggal=document.getElementById('tanggal').value;
-  const kategori=document.getElementById('kategori').value;
-  const keterangan=document.getElementById('keterangan').value || kategori;
-  const jumlah=Number(document.getElementById('jumlah').value);
-  if(!tanggal || !jumlah){ alert('Isi tanggal & jumlah dulu'); return; }
-  document.getElementById('status').textContent='Menyimpan...';
-  const { error } = await supabaseClient.from('budget').insert([{tanggal,kategori,keterangan,jumlah,tipe}]);
-  if(error){ alert('Gagal: '+error.message); return; }
-  document.getElementById('keterangan').value='';
-  document.getElementById('jumlah').value='';
-  load();
-}
-
-async function hapus(id){
-  if(!confirm('Hapus transaksi ini?')) return;
-  await supabaseClient.from('budget').delete().eq('id',id);
-  load();
+async function save(){
+  const payload = {
+    jumlah: Number(document.getElementById('jumlah').value),
+    tanggal: document.getElementById('tanggal').value,
+    kategori: document.getElementById('kategori').value,
+    keterangan: document.getElementById('keterangan').value,
+    catatan: document.getElementById('catatan').value,
+    tipe: tipeAktif
+  };
+  const {error} = await supabaseClient.from('budget').insert([payload]);
+  if(error){ alert(error.message); return; }
+  closeModal(); load();
 }
 load();
 </script>
