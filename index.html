@@ -69,8 +69,11 @@
       <input type="text" id="loginNama" placeholder="Nama kamu (buat tampilan)">
       <input type="email" id="loginEmail" placeholder="Email, contoh: zul@gmail.com">
       <input type="password" id="loginPass" placeholder="Password (min 6 huruf)">
-      <button class="btn-gold" onclick="doLogin()">Masuk / Daftar Otomatis →</button>
-      <button class="btn-ghost" onclick="doLogin()">Belum punya akun? Daftar di sini</button>
+      <<div style="display:flex;gap:10px;margin-bottom:12px">
+  <button id="tabDaftar" onclick="setAuthMode('daftar')" style="flex:1;padding:12px;border-radius:12px;border:none;background:#D4AF37;color:#000;font-weight:800;cursor:pointer">Daftar</button>
+  <button id="tabLogin" onclick="setAuthMode('login')" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:white;font-weight:700;cursor:pointer">Login</button>
+</div>
+<button class="btn-gold" id="btnAuth" onclick="doAuth()">Daftar Akun Baru →</button>
       <p style="font-size:11px;color:#666;margin-top:16px">Ketik email + password, kalo belum ada akun<br>langsung dibuatin otomatis. Gampang!</p>
       <p id="loginError" style="color:#FF6B8A;font-size:13px;display:none"></p>
     </div>
@@ -157,7 +160,17 @@ function closeModal(){document.getElementById('modal').classList.remove('open')}
 function formatRp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
 
 // === AUTH ===
-async function doLogin(){
+async function let authMode = 'daftar';
+function setAuthMode(mode){
+  authMode = mode;
+  document.getElementById('tabDaftar').style.background = mode==='daftar' ? '#D4AF37' : 'transparent';
+  document.getElementById('tabDaftar').style.color = mode==='daftar' ? '#000' : 'white';
+  document.getElementById('tabLogin').style.background = mode==='login' ? '#D4AF37' : 'transparent';
+  document.getElementById('tabLogin').style.color = mode==='login' ? '#000' : 'white';
+  document.getElementById('btnAuth').innerText = mode==='daftar' ? 'Daftar Akun Baru →' : 'Masuk →';
+}
+
+async function doAuth(){
   const email=document.getElementById('loginEmail').value.trim();
   const pass=document.getElementById('loginPass').value;
   const nama=document.getElementById('loginNama').value.trim();
@@ -165,20 +178,18 @@ async function doLogin(){
   if(!email||!pass){errEl.style.display='block';errEl.innerText='Isi email & password dulu ya';return}
   if(pass.length<6){errEl.style.display='block';errEl.innerText='Password min 6 huruf';return}
   errEl.style.display='none';
-  // Coba login dulu
-  let {data, error} = await supabaseClient.auth.signInWithPassword({email, password:pass});
-  if(error){
-    // Kalo belum ada akun, daftarin otomatis
+
+  if(authMode==='daftar'){
     let res = await supabaseClient.auth.signUp({email, password:pass});
     if(res.error){errEl.style.display='block';errEl.innerText=res.error.message;return}
-    data=res.data;
-    showToast('🎉 Akun baru dibuat! Selamat datang!');
+    showToast('🎉 Akun dibuat! Sekarang Login ya');
+    setAuthMode('login');
   } else {
+    let {data, error} = await supabaseClient.auth.signInWithPassword({email, password:pass});
+    if(error){errEl.style.display='block';errEl.innerText='Password salah / akun belum ada. Coba Daftar dulu.';return}
+    if(nama) localStorage.setItem('namaUser_'+email, nama);
     showToast('👋 Selamat datang kembali!');
-  }
-  if(nama) localStorage.setItem('namaUser_'+email, nama);
-  checkAuth();
-}
+    checkAuth();
 async function doLogout(){
   await supabaseClient.auth.signOut();
   currentUser=null;
