@@ -17,8 +17,6 @@ input:focus{border-color:#22C55E}
 .btn{width:100%;background:#0F1E2E;color:#fff;border:none;padding:15px;border-radius:14px;font-weight:700;cursor:pointer}
 body.dark .btn{background:#22C55E}
 .btn-green{background:#22C55E}
-
-/* LAYOUT */
 #app{display:none}
 .layout{display:flex;min-height:100vh}
 .sidebar{width:260px;background:var(--sidebar);color:#fff;position:fixed;left:0;top:0;bottom:0;padding:22px 16px;z-index:40;display:flex;flex-direction:column;transition:.25s}
@@ -52,16 +50,11 @@ body.dark .btn{background:#22C55E}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:#0F1E2E;color:#fff;padding:11px 18px;border-radius:20px;font-size:13px;transition:.3s;z-index:80}#toast.show{transform:translateX(-50%) translateY(0)}
 .chat-bubble{background:var(--input);border-radius:16px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.5}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}.overlay.show{display:block}
-@media(max-width:860px){
-.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}
-.main{margin-left:0}.hamburger{display:block}
-}
+@media(max-width:860px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.hamburger{display:block}}
 </style>
 </head>
 <body>
 <div id="toast">Update!</div>
-
-<!-- LOGIN -->
 <div id="page-login" class="page active"><div class="wrap" style="max-width:480px;padding-top:30px">
 <div class="card" style="padding:28px;text-align:center">
 <div style="width:64px;height:64px;background:#22C55E;border-radius:18px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:30px;color:#fff">📈</div>
@@ -76,12 +69,9 @@ body.dark .btn{background:#22C55E}
 <button onclick="setMode()" id="btnMode" style="width:100%;margin-top:12px;background:var(--input);border:none;padding:13px;border-radius:12px;color:var(--muted)">Belum punya akun? <b style="color:#16A34A">Daftar sekarang</b></button>
 <p id="loginError" style="color:#E11D48;font-size:13px;display:none;margin-top:10px"></p>
 </div></div></div>
-
-<!-- APP -->
 <div id="app">
 <div class="layout">
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
-<!-- SIDEBAR KIRI -->
 <aside class="sidebar" id="sidebar">
 <div class="logo"><div style="width:38px;height:38px;background:#22C55E;border-radius:10px;display:flex;align-items:center;justify-content:center">💰</div><div><b style="font-size:18px">Budget Flow</b><br><span style="font-size:10px;background:#fff;color:#0F1E2E;padding:2px 7px;border-radius:6px;font-weight:800">PRO</span></div></div>
 <div style="padding:14px 6px 0;display:flex;gap:8px;align-items:center"><div style="width:38px;height:38px;background:#22C55E;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800" id="avatarSide">U</div><div><b id="namaSide">User</b><br><small style="color:#94A3B8" id="userSide">@user</small></div></div>
@@ -97,16 +87,12 @@ body.dark .btn{background:#22C55E}
 <button onclick="doLogout()" style="background:#F43F5E">↪ Logout</button>
 </div>
 </aside>
-
-<!-- MAIN -->
 <main class="main">
 <div class="topbar">
 <div style="display:flex;gap:10px;align-items:center"><button class="icon-btn hamburger" onclick="toggleSidebar(true)">☰</button><div><b id="judulPage">Beranda</b><br><small style="color:var(--muted)" id="subPage">Ringkasan keuangan kamu</small></div></div>
-<div style="display:flex;gap:8px"><button class="icon-btn" onclick="toggleDark()" title="Darkmode">🌙</button><button class="icon-btn" onclick="load()">↻</button><button class="icon-btn" onclick="toggleHide()" id="btnHideTop">👁️</button></div>
+<div style="display:flex;gap:8px"><button class="icon-btn" onclick="toggleDark()">🌙</button><button class="icon-btn" onclick="load()">↻</button><button class="icon-btn" onclick="toggleHide()">👁️</button></div>
 </div>
-
 <div class="wrap">
-<!-- BERANDA -->
 <div id="page-beranda" class="page active">
 <div class="green">
 <div style="display:flex;justify-content:space-between"><span style="background:rgba(255,255,255,.2);padding:6px 12px;border-radius:20px;font-size:12px">🏛️ No. Rekening: <b id="noRek">USR-</b></span><span onclick="toggleHide()" style="cursor:pointer;font-size:20px" id="eyeIcon">🔓</span></div>
@@ -123,42 +109,32 @@ body.dark .btn{background:#22C55E}
 <div style="margin:20px 0 12px"><h3>🎯 Target Budget Bulanan</h3></div>
 <div id="listBudget"></div>
 </div>
-
-<!-- LAPORAN -->
 <div id="page-laporan" class="page">
 <h2>Flow & Statement</h2><p style="color:var(--muted);font-size:13px">Analisis arus kas dan mutasi rekening koran.</p>
 <div class="card" style="margin-top:14px"><h3>📊 Cash Flow</h3><canvas id="chart" width="320" height="160" style="width:100%"></canvas><div style="display:flex;gap:16px;font-size:12px;margin-top:8px"><span>🟩 Pemasukan</span><span>🟥 Pengeluaran</span></div><button class="btn" style="margin-top:12px" onclick="window.print()">🖨️ Cetak PDF</button></div>
 <div class="card" style="margin-top:14px"><h3>🧾 Rekening Koran</h3><div style="margin-top:12px" id="listStatement"></div><div style="display:flex;justify-content:space-between;font-weight:800;border-top:1px dashed #ddd;padding-top:10px;margin-top:10px"><span>TOTAL MUTASI</span><span id="totalMutasi">Rp0</span></div></div>
 </div>
-
-<!-- AI -->
 <div id="page-ai" class="page">
 <h2>🤖 Asisten AI</h2><p style="color:var(--muted);font-size:13px">Chat bahasa gaul, otomatis catat.</p>
-<div class="card" style="margin-top:14px"><div class="chat-bubble"><b>Halo! 👋 Saya Asisten AI Pintar Anda.</b><br>Ketik contoh: <i>"makan siang 30rb mandiri"</i></div><div id="chatBox"></div>
+<div class="card" style="margin-top:14px"><div class="chat-bubble"><b>Halo! 👋 Saya Asisten AI Pintar Anda.</b><br>Ketik contoh: <i>"makan siang 30rb mandiri"</i> / <i>"gaji satu juta lima ratus"</i></div><div id="chatBox"></div>
 <div style="display:flex;gap:8px"><input id="chatInput" placeholder="Ketik pakai bahasa apa saja..."><button onclick="sendAI()" style="background:#7C3AED;color:#fff;border:none;padding:14px 18px;border-radius:14px;cursor:pointer">➤</button></div>
 </div></div>
-
-<!-- PINJAMAN -->
 <div id="page-pinjaman" class="page">
 <h2>Pinjaman & Utang</h2><p style="color:var(--muted);font-size:13px">Pantau sisa pembayaran tagihan Anda.</p>
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px"><div class="card" style="text-align:center"><small>PINJAMAN</small><b id="pinjTotal">Rp0</b></div><div class="card" style="text-align:center"><small>DILUNASI</small><b id="pinjLunas">Rp0</b></div><div class="card" style="text-align:center"><small>SISA HUTANG</small><b id="pinjSisa">Rp0</b></div></div>
 <button class="btn" style="background:#FEF3C7;color:#92400E;margin-top:12px" onclick="addPinjaman()">+ Tambah Pinjaman</button>
 <div id="listPinjaman" style="margin-top:14px"></div>
 </div>
-
-<!-- PROFIL -->
 <div id="page-profil" class="page">
 <div class="card" style="text-align:center"><div style="width:70px;height:70px;background:#22C55E;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff" id="avatarBesar">U</div><h3 id="namaProfil" style="margin-top:10px">User</h3><p id="emailProfil" style="color:var(--muted)">-</p><p id="infoProfil" style="color:var(--muted);font-size:13px"></p><button class="btn" style="margin-top:14px;background:#FEE2E2;color:#E11D48" onclick="doLogout()">Logout</button></div>
 <div class="card" style="margin-top:12px"><small>GANTI NAMA TAMPILAN</small><input id="inputNama" placeholder="Nama"><button class="btn" onclick="saveNama()">Simpan</button></div>
 <div class="card" style="margin-top:12px"><small>TAMPILAN</small><button class="btn" style="margin-top:10px" onclick="toggleDark()">🌙 Ganti Dark / Light Mode</button></div>
 </div>
-
 </div>
 </main>
 </div>
 <button class="fab" onclick="openModal()">+</button>
 </div>
-
 <div class="modal" id="modal"><div class="sheet">
 <h3 id="modalTitle">Tambah Transaksi</h3>
 <div class="toggle"><button id="btnKeluar" class="active" onclick="setTipe('pengeluaran')">Pengeluaran</button><button id="btnMasuk" onclick="setTipe('pemasukan')">Pemasukan</button></div>
@@ -171,7 +147,6 @@ body.dark .btn{background:#22C55E}
 <button id="btnHapus" style="width:100%;background:#FEE2E2;color:#E11D48;border:none;padding:12px;border-radius:12px;margin-top:10px;display:none" onclick="hapus()">Hapus</button>
 <button onclick="closeModal()" style="width:100%;border:none;background:none;padding:12px;color:#888">Batal</button>
 </div></div>
-
 <div class="modal" id="modalBudget"><div class="sheet">
 <h3>Set Budget Bulanan</h3>
 <input id="budgetKategori" placeholder="Kategori">
@@ -179,7 +154,6 @@ body.dark .btn{background:#22C55E}
 <button class="btn btn-green" onclick="saveBudget()">Simpan Budget</button>
 <button onclick="closeBudget()" style="width:100%;border:none;background:none;padding:12px;color:#888">Batal</button>
 </div></div>
-
 <div class="modal" id="modalPinjaman"><div class="sheet">
 <h3>Tambah Pinjaman</h3>
 <input id="pinjNama" placeholder="Nama">
@@ -188,7 +162,6 @@ body.dark .btn{background:#22C55E}
 <button class="btn" onclick="savePinjaman()">Simpan</button>
 <button onclick="document.getElementById('modalPinjaman').classList.remove('open')" style="width:100%;border:none;background:none;padding:12px;color:#888">Batal</button>
 </div></div>
-
 <div class="modal" id="modalSukses"><div class="sheet" style="text-align:center">
 <div style="font-size:50px">✅</div><h2>Transaksi Sukses!</h2>
 <div style="border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;text-align:left">
@@ -201,7 +174,6 @@ body.dark .btn{background:#22C55E}
 <button class="btn" onclick="window.print()">📄 Unduh Invoice</button>
 <button onclick="document.getElementById('modalSukses').classList.remove('open')" style="width:100%;border:none;background:var(--input);padding:12px;border-radius:12px;margin-top:10px">Tutup</button>
 </div></div>
-
 <script>
 const SUPABASE_URL="https://qlsdbajjzznlmkxbrvcr.supabase.co";
 const SUPABASE_KEY="sb_publishable_HPvHkGjq5HBxkaaqoOGt6w_5tqffUVp";
@@ -221,29 +193,11 @@ function togglePass(){const p=document.getElementById('loginPass');p.type=p.type
 function toggleDark(){const isDark=document.body.classList.toggle('dark');localStorage.setItem('bf_dark',isDark?'1':'0');document.getElementById('darkLabel').innerText=isDark?'Light Mode':'Dark Mode'}
 if(localStorage.getItem('bf_dark')==='1'){document.body.classList.add('dark')}
 function toggleSidebar(open){document.getElementById('sidebar').classList.toggle('open',open);document.getElementById('overlay').classList.toggle('show',open)}
-function go(p){
-  document.querySelectorAll('#app .page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.sidebar .menu button').forEach(b=>b.classList.remove('active'));document.getElementById('m-'+p).classList.add('active');
-  const titles={beranda:['Beranda','Ringkasan keuangan kamu'],laporan:['Laporan','Flow & Statement'],ai:['Asisten AI','Chat & catat otomatis'],pinjaman:['Pinjaman','Pantau hutang kamu'],profil:['Profil','Pengaturan akun']};
-  document.getElementById('judulPage').innerText=titles[p][0];document.getElementById('subPage').innerText=titles[p][1];
-  toggleSidebar(false);window.scrollTo(0,0);
-}
+function go(p){document.querySelectorAll('#app .page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.querySelectorAll('.sidebar .menu button').forEach(b=>b.classList.remove('active'));document.getElementById('m-'+p).classList.add('active');const titles={beranda:['Beranda','Ringkasan keuangan kamu'],laporan:['Laporan','Flow & Statement'],ai:['Asisten AI','Chat & catat otomatis'],pinjaman:['Pinjaman','Pantau hutang kamu'],profil:['Profil','Pengaturan akun']};document.getElementById('judulPage').innerText=titles[p][0];document.getElementById('subPage').innerText=titles[p][1];toggleSidebar(false);window.scrollTo(0,0)}
 function setMode(){authMode=authMode==='login'?'daftar':'login';document.getElementById('btnAuth').innerText=authMode==='login'?'Login Dashboard':'Daftar Akun';document.getElementById('btnMode').innerHTML=authMode==='login'?'Belum punya akun? <b style="color:#16A34A">Daftar sekarang</b>':'Sudah punya akun? <b style="color:#16A34A">Login</b>'}
-function doAuth(){
-  const u=document.getElementById('loginUser').value.trim().replace('@','');const p=document.getElementById('loginPass').value;const err=document.getElementById('loginError');
-  if(!u||!p){err.style.display='block';err.innerText='Isi username & password dulu';return}
-  const key='bf_user_'+u.toLowerCase();
-  if(authMode==='daftar'){if(localStorage.getItem(key)){err.style.display='block';err.innerText='Username udah ada, login aja';return}localStorage.setItem(key,JSON.stringify({pass:p}));localStorage.setItem('bf_current',u);checkAuth();showToast('Akun dibuat!')}
-  else{const d=JSON.parse(localStorage.getItem(key)||'null');if(!d){err.style.display='block';err.innerText='Username belum ada, daftar dulu';return}if(d.pass!==p){err.style.display='block';err.innerText='Password salah';return}localStorage.setItem('bf_current',u);checkAuth()}
-}
+function doAuth(){const u=document.getElementById('loginUser').value.trim().replace('@','');const p=document.getElementById('loginPass').value;const err=document.getElementById('loginError');if(!u||!p){err.style.display='block';err.innerText='Isi username & password dulu';return}const key='bf_user_'+u.toLowerCase();if(authMode==='daftar'){if(localStorage.getItem(key)){err.style.display='block';err.innerText='Username udah ada, login aja';return}localStorage.setItem(key,JSON.stringify({pass:p}));localStorage.setItem('bf_current',u);checkAuth();showToast('Akun dibuat!')}else{const d=JSON.parse(localStorage.getItem(key)||'null');if(!d){err.style.display='block';err.innerText='Username belum ada, daftar dulu';return}if(d.pass!==p){err.style.display='block';err.innerText='Password salah';return}localStorage.setItem('bf_current',u);checkAuth()}}
 function doLogout(){localStorage.removeItem('bf_current');currentUser=null;document.getElementById('app').style.display='none';document.getElementById('page-login').style.display='block'}
-function checkAuth(){
-  const u=localStorage.getItem('bf_current');if(!u){document.getElementById('page-login').style.display='block';document.getElementById('app').style.display='none';return}
-  currentUser={id:usernameToUuid(u),name:u};const display=localStorage.getItem('bf_display_'+u.toLowerCase())||u;
-  document.getElementById('page-login').style.display='none';document.getElementById('app').style.display='block';
-  document.getElementById('noRek').innerText='USR'+Math.abs(hash(u));document.getElementById('namaProfil').innerText=display;document.getElementById('emailProfil').innerText='@'+u;document.getElementById('inputNama').value=display;document.getElementById('avatarBesar').innerText=display[0].toUpperCase();document.getElementById('namaSide').innerText=display;document.getElementById('userSide').innerText='@'+u;document.getElementById('avatarSide').innerText=display[0].toUpperCase();
-  load();renderSumber();
-}
+function checkAuth(){const u=localStorage.getItem('bf_current');if(!u){document.getElementById('page-login').style.display='block';document.getElementById('app').style.display='none';return}currentUser={id:usernameToUuid(u),name:u};const display=localStorage.getItem('bf_display_'+u.toLowerCase())||u;document.getElementById('page-login').style.display='none';document.getElementById('app').style.display='block';document.getElementById('noRek').innerText='USR'+Math.abs(hash(u));document.getElementById('namaProfil').innerText=display;document.getElementById('emailProfil').innerText='@'+u;document.getElementById('inputNama').value=display;document.getElementById('avatarBesar').innerText=display[0].toUpperCase();document.getElementById('namaSide').innerText=display;document.getElementById('userSide').innerText='@'+u;document.getElementById('avatarSide').innerText=display[0].toUpperCase();load();renderSumber()}
 function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return (h+'1786628949859').slice(0,15)}
 function toggleHide(){hide=!hide;document.getElementById('eyeIcon').innerText=hide?'🔒':'🔓';render()}
 function setTipe(t){tipeAktif=t;document.getElementById('btnKeluar').classList.toggle('active',t==='pengeluaran');document.getElementById('btnMasuk').classList.toggle('active',t==='pemasukan')}
@@ -260,8 +214,64 @@ function addPinjaman(){document.getElementById('modalPinjaman').classList.add('o
 function savePinjaman(){const n=document.getElementById('pinjNama').value;const tot=Number(document.getElementById('pinjTotalInput').value);const bay=Number(document.getElementById('pinjBayarInput').value||0);if(!n||!tot)return;let p=getPinjaman();p.push({id:Date.now(),nama:n,total:tot,bayar:bay});setPinjaman(p);document.getElementById('modalPinjaman').classList.remove('open');renderPinjaman();showToast('Pinjaman ditambah!')}
 function renderPinjaman(){const pinjaman=getPinjaman();let tot=0,lunas=0;pinjaman.forEach(p=>{tot+=p.total;lunas+=p.bayar});document.getElementById('pinjTotal').innerText=fmt(tot);document.getElementById('pinjLunas').innerText=fmt(lunas);document.getElementById('pinjSisa').innerText=fmt(tot-lunas);document.getElementById('listPinjaman').innerHTML=pinjaman.map(p=>{const sisa=p.total-p.bayar;const pct=Math.round(p.bayar/p.total*100);return `<div class="card"><div style="display:flex;justify-content:space-between"><b>${p.nama}</b><span class="badge ok">${sisa===0?'LUNAS':'AKTIF'}</span></div><div style="display:flex;justify-content:space-between;margin-top:10px"><span>SISA<br><b>${fmt(sisa)}</b></span><span style="text-align:right">TOTAL<br><b>${fmt(p.total)}</b></span></div><div class="bar"><i style="width:${pct}%"></i></div><div style="text-align:right;font-size:12px;margin-top:6px">${pct}% Terbayar</div><button class="btn" style="margin-top:10px" onclick="bayarPinjaman(${p.id})">💳 Bayar Cicilan</button></div>`}).join('')||'<p style="text-align:center;color:#888">Belum ada pinjaman</p>'}
 function bayarPinjaman(id){const j=prompt('Bayar berapa?');if(!j)return;let p=getPinjaman();const item=p.find(x=>x.id===id);item.bayar+=Number(j);setPinjaman(p);renderPinjaman();showToast('Cicilan dibayar!')}
-function sendAI(){const inp=document.getElementById('chatInput');const txt=inp.value.trim();if(!txt)return;document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble" style="background:#EDE9FE;text-align:right">${txt}</div>`;inp.value='';const angka=parseInt(txt.replace(/[^0-9]/g,''))||0;const isMasuk=/gaji|bonus|masuk|dapat|transfer masuk/i.test(txt);const sumber=(/bca/i.test(txt)?'BCA':/mandiri/i.test(txt)?'MANDIRI':sumberList[0]);const kat=(/makan/i.test(txt)?'Makanan':/belanja/i.test(txt)?'Belanja':/gaji/i.test(txt)?'Gaji':'Lainnya');if(angka>0){const payload={jumlah:angka,tanggal:new Date().toISOString().slice(0,10),kategori:kat,keterangan:txt,tipe:isMasuk?'pemasukan':'pengeluaran',sumber:sumber,user_id:currentUser.id,catatan:txt};saveToSupabase(payload).then(()=>{document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble">✅ Oke! Dicatat: <b>${kat} ${fmt(angka)}</b> dari ${sumber}</div>`})}else{document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble">Kasih nominalnya dong, contoh: "makan 30rb mandiri"</div>`}}
-async function saveToSupabase(payload){let res=await supabaseClient.from('budget').insert([payload]);if(res.error && res.error.message.toLowerCase().includes('sumber')){const {sumber,...rest}=payload;rest.catatan=(payload.catatan||'')+' | Sumber: '+sumber;res=await supabaseClient.from('budget').insert([rest])}if(res.error){alert('Gagal simpan: '+res.error.message+'\n\nJalanin dulu di Supabase SQL Editor:\n alter table budget drop constraint if exists budget_user_id_fkey;\n alter table budget disable row level security;');load();return res}load();return res}
+
+// === FIX AI: parseAmount dipisah, bukan nempel di sendAI ===
+function parseAmount(txt){
+  let t = txt.toLowerCase().replace(/rp\.?/g,'').trim();
+  const numWord = t.match(/(\d+(?:[.,]\d+)?)\s*(miliar|milyar|juta|jt|ribu|rb|k)\b/);
+  if(numWord){
+    let n = parseFloat(numWord[1].replace(',','.'));
+    let mult = 1;
+    if(['miliar','milyar'].includes(numWord[2])) mult = 1000000000;
+    else if(['juta','jt'].includes(numWord[2])) mult = 1000000;
+    else if(['ribu','rb','k'].includes(numWord[2])) mult = 1000;
+    return Math.round(n * mult);
+  }
+  const numOnly = t.match(/(\d[\d.,]*)/);
+  if(numOnly && !/satu|dua|tiga|empat|lima|enam|tujuh|delapan|sembilan|sepuluh|sebelas|seribu|sejuta|seratus|puluh|ratus|ribu|juta|miliar/.test(t)){
+    let s = numOnly[1];
+    if(s.includes('.') || s.includes(',')){
+      if(s.split('.').length > 2) s = s.replace(/\./g,'').replace(/,/g,'');
+      else if(s.includes('.') && s.split('.')[1].length === 3) s = s.replace(/\./g,'');
+      else s = s.replace(',','.');
+    }
+    const v = parseFloat(s);
+    if(!isNaN(v)) return Math.round(v);
+  }
+  const units = {satu:1,dua:2,tiga:3,empat:4,lima:5,enam:6,tujuh:7,delapan:8,sembilan:9,sepuluh:10,sebelas:11};
+  const belas = {duabelas:12,tigabelas:13,empatbelas:14,limabelas:15,enambelas:16,tujuhbelas:17,delapanbelas:18,sembilanbelas:19};
+  t = t.replace(/sejuta/g,'satu juta').replace(/seribu/g,'satu ribu').replace(/seratus/g,'satu ratus').replace(/sepuluh/g,'satu puluh').replace(/sebelas/g,'satu belas');
+  for(let k in belas) t = t.replace(k.replace('belas',' belas'), k);
+  let tokens = t.split(/[^a-z]+/).filter(Boolean);
+  let total = 0, cur = 0, found = false;
+  for(let tok of tokens){
+    if(units[tok]!==undefined){ cur += units[tok]; found = true; }
+    else if(belas[tok]!==undefined){ cur += belas[tok]; found = true; }
+    else if(tok==='belas'){ cur += 10; found = true; }
+    else if(tok==='puluh'){ cur = (cur===0?1:cur)*10; found = true; }
+    else if(tok==='ratus'){ cur = (cur===0?1:cur)*100; found = true; }
+    else if(tok==='ribu'){ total += (cur===0?1:cur)*1000; cur = 0; found = true; }
+    else if(tok==='juta'||tok==='jt'){ total += (cur===0?1:cur)*1000000; cur = 0; found = true; }
+    else if(tok==='miliar'||tok==='milyar'){ total += (cur===0?1:cur)*1000000000; cur = 0; found = true; }
+    else if(/^\d+$/.test(tok)){ cur += parseInt(tok); found = true; }
+  }
+  if(found) return total + cur;
+  return 0;
+}
+
+function sendAI(){
+  const inp=document.getElementById('chatInput');const txt=inp.value.trim();if(!txt)return;
+  document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble" style="background:#EDE9FE;text-align:right">${txt}</div>`;inp.value='';
+  const angka=parseAmount(txt);
+  const isMasuk=/gaji|bonus|masuk|dapat|transfer masuk/i.test(txt);
+  const sumber=(/bca/i.test(txt)?'BCA':/mandiri/i.test(txt)?'MANDIRI':sumberList[0]);
+  const kat=(/makan/i.test(txt)?'Makanan':/belanja/i.test(txt)?'Belanja':/gaji/i.test(txt)?'Gaji':'Lainnya');
+  if(angka>0){
+    const payload={jumlah:angka,tanggal:new Date().toISOString().slice(0,10),kategori:kat,keterangan:txt,tipe:isMasuk?'pemasukan':'pengeluaran',sumber:sumber,user_id:currentUser.id,catatan:txt};
+    saveToSupabase(payload).then(()=>{document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble">✅ Oke! Dicatat: <b>${kat} ${fmt(angka)}</b> dari ${sumber}</div>`});
+  }else{document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble">Hmm, kasih nominalnya dong, contoh: "makan 30rb mandiri"</div>`}
+}
+async function saveToSupabase(payload){let res=await supabaseClient.from('budget').insert([payload]);if(res.error && res.error.message.toLowerCase().includes('sumber')){const {sumber,...rest}=payload;rest.catatan=(payload.catatan||'')+' | Sumber: '+sumber;res=await supabaseClient.from('budget').insert([rest])}if(res.error){alert('Gagal simpan: '+res.error.message);load();return res}load();return res}
 function drawChart(masukArr,keluarArr,labels){const c=document.getElementById('chart');const ctx=c.getContext('2d');ctx.clearRect(0,0,320,160);const max=Math.max(...masukArr,...keluarArr,1);ctx.strokeStyle='#E2E8F0';ctx.beginPath();ctx.moveTo(30,10);ctx.lineTo(30,130);ctx.lineTo(310,130);ctx.stroke();ctx.fillStyle='#22C55E';ctx.beginPath();ctx.moveTo(30,130);masukArr.forEach((v,i)=>{const x=30+i*(280/(labels.length-1||1));const y=130-(v/max*110);ctx.lineTo(x,y)});ctx.lineTo(30+(labels.length-1)*(280/(labels.length-1||1)),130);ctx.fill();ctx.strokeStyle='#F43F5E';ctx.beginPath();keluarArr.forEach((v,i)=>{const x=30+i*(280/(labels.length-1||1));const y=130-(v/max*110);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.stroke();ctx.fillStyle='#64748B';ctx.font='10px sans-serif';labels.forEach((l,i)=>{const x=30+i*(280/(labels.length-1||1));ctx.fillText(l,x-10,145)})}
 function render(){
   const today=new Date().toISOString().slice(0,10);const thisMonth=today.slice(0,7);let mb=0,kb=0;let monthly={};const dataTampil=filterSumberAktif?allData.filter(d=>(d.sumber||'MANDIRI')===filterSumberAktif):allData;
