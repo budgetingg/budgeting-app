@@ -11,20 +11,15 @@
   body{background:#0B0B10;color:#fff;padding-bottom:110px;min-height:100vh}
   body:before{content:'';position:fixed;inset:0;background:radial-gradient(600px 300px at 20% -10%, rgba(212,175,55,.35), transparent 60%), radial-gradient(500px 300px at 90% 0%, rgba(124,92,255,.35), transparent 60%);pointer-events:none;z-index:0}
   .wrap{position:relative;z-index:1;padding:20px 16px 0}
-  /* LOGIN */
   #page-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative;z-index:2}
   .login-card{width:100%;max-width:400px;background:rgba(255,255,255,.07);backdrop-filter:blur(20px);border:1px solid rgba(212,175,55,.4);border-radius:28px;padding:28px;text-align:center}
   .login-card h1{font-size:28px}.login-card h1 span{color:#D4AF37}.login-card p{color:#999;font-size:13px;margin:8px 0 20px}
   .login-card input{width:100%;padding:14px;background:#262635;border:1px solid rgba(255,255,255,.1);border-radius:14px;margin-bottom:10px;color:white;outline:none;font-size:15px}
   .btn-gold{width:100%;background:linear-gradient(135deg,#D4AF37,#FFF3B0);color:#000;border:none;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer}
-  .btn-ghost{width:100%;background:transparent;color:#D4AF37;border:1px solid rgba(212,175,55,.5);padding:13px;border-radius:14px;font-weight:700;margin-top:10px;cursor:pointer}
   .top{display:flex;justify-content:space-between;align-items:center}
   .top h1{font-size:22px;font-weight:800}.top h1 span{color:#D4AF37}.top p{color:#9A9AA5;font-size:12px;margin-top:2px}
   .avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#D4AF37,#FFF3B0);color:#000;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;border:2px solid rgba(255,255,255,.3)}
   .atm{margin-top:18px;border-radius:24px;padding:20px;background:linear-gradient(135deg,#1E1E2E 0%,#2A2A3D 40%,#D4AF37 180%);border:1px solid rgba(212,175,55,.4);box-shadow:0 20px 40px rgba(0,0,0,.5);position:relative;overflow:hidden}
-  .atm:before{content:'';position:absolute;width:220px;height:220px;background:radial-gradient(circle, rgba(212,175,55,.35), transparent 70%);top:-80px;right:-60px}
-  .atm-top{display:flex;justify-content:space-between;align-items:center;position:relative}.atm-top b{letter-spacing:2px;font-size:11px;color:#D4AF37}
-  .chip{width:42px;height:30px;background:linear-gradient(135deg,#FFD700,#B8860B);border-radius:6px;display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:4px}.chip i{background:rgba(0,0,0,.15);border-radius:2px}
   .atm h2{font-family:'Playfair Display',serif;font-size:36px;margin:14px 0 4px;position:relative}.atm small{color:#B0B0BE;position:relative}
   .atm-bar{height:8px;background:rgba(255,255,255,.15);border-radius:20px;margin-top:14px;overflow:hidden;position:relative}.atm-bar i{display:block;height:100%;background:linear-gradient(90deg,#D4AF37,#FFF3B0);border-radius:20px;transition:.6s}
   .atm-bottom{display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#D1D1DB;position:relative}
@@ -59,9 +54,8 @@
 <body>
 <div id="toast">✨ Update!</div>
 
-<!-- LOGIN -->
 <div id="page-login" class="page active">
-  <div id="page-login-inner" style="width:100%;display:flex;justify-content:center">
+  <div style="width:100%;display:flex;justify-content:center">
     <div class="login-card">
       <div style="font-size:50px">💎</div>
       <h1>BudgetKu <span>Gold</span></h1>
@@ -69,24 +63,23 @@
       <input type="text" id="loginNama" placeholder="Nama kamu (buat tampilan)">
       <input type="email" id="loginEmail" placeholder="Email, contoh: zul@gmail.com">
       <input type="password" id="loginPass" placeholder="Password (min 6 huruf)">
-      <<div style="display:flex;gap:10px;margin-bottom:12px">
-  <button id="tabDaftar" onclick="setAuthMode('daftar')" style="flex:1;padding:12px;border-radius:12px;border:none;background:#D4AF37;color:#000;font-weight:800;cursor:pointer">Daftar</button>
-  <button id="tabLogin" onclick="setAuthMode('login')" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:white;font-weight:700;cursor:pointer">Login</button>
-</div>
-<button class="btn-gold" id="btnAuth" onclick="doAuth()">Daftar Akun Baru →</button>
-      <p style="font-size:11px;color:#666;margin-top:16px">Ketik email + password, kalo belum ada akun<br>langsung dibuatin otomatis. Gampang!</p>
+      <div style="display:flex;gap:10px;margin-bottom:12px">
+        <button id="tabDaftar" type="button" onclick="setAuthMode('daftar')" style="flex:1;padding:12px;border-radius:12px;border:none;background:#D4AF37;color:#000;font-weight:800;cursor:pointer">Daftar</button>
+        <button id="tabLogin" type="button" onclick="setAuthMode('login')" style="flex:1;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:transparent;color:white;font-weight:700;cursor:pointer">Login</button>
+      </div>
+      <button class="btn-gold" id="btnAuth" type="button" onclick="doAuth()">Daftar Akun Baru →</button>
+      <p style="font-size:11px;color:#666;margin-top:16px">Pilih tab Daftar dulu buat akun baru,<br>baru pindah ke tab Login.</p>
       <p id="loginError" style="color:#FF6B8A;font-size:13px;display:none"></p>
     </div>
   </div>
 </div>
 
-<!-- APP -->
 <div id="app" style="display:none">
   <div id="page-beranda" class="page active">
     <div class="wrap">
       <div class="top"><div><h1>Selamat Datang,<br><span id="namaUser">User</span> <span class="live-dot"></span></h1><p id="emailUser">-</p></div><div class="avatar" id="avatarHuruf">U</div></div>
-      <div class="atm"><div class="atm-top"><b>BUDGETKU • GOLD</b><span>💳 VISA</span></div>
-        <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><small>SISA UANG BULAN INI</small><h2 id="saldoBulan">Rp 0</h2></div><div class="chip"><i></i><i></i><i></i><i></i></div></div>
+      <div class="atm"><div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:2px;font-size:11px;color:#D4AF37">BUDGETKU • GOLD</b><span>💳 VISA</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><small>SISA UANG BULAN INI</small><h2 id="saldoBulan">Rp 0</h2></div><div style="font-size:30px">💳</div></div>
         <div class="atm-bar"><i id="progressBar" style="width:0%"></i></div>
         <div class="atm-bottom"><span id="infoBulan">Memuat...</span><span id="persenSisa">0% tersisa</span></div>
       </div>
@@ -101,40 +94,10 @@
       <p style="text-align:center;color:#666;font-size:12px;margin:14px">👆 Tap transaksi untuk Edit / Hapus</p>
     </div>
   </div>
-
-  <div id="page-laporan" class="page">
-    <div class="wrap">
-      <div class="top"><div><h1>📊 Laporan <span>Keuangan</span></h1><p>Hanya data kamu</p></div></div>
-      <div class="donut-box" style="margin-top:18px"><h3 style="margin-bottom:12px">Pengeluaran vs Pemasukan</h3><canvas id="donut" width="180" height="180" style="max-width:180px;margin:0 auto"></canvas><div style="display:flex;justify-content:center;gap:20px;margin-top:12px;font-size:13px"><span>🟢 <b id="legendMasuk">0%</b> Masuk</span><span>🔴 <b id="legendKeluar">0%</b> Keluar</span></div></div>
-      <div class="section"><h3>Per Kategori</h3></div><div id="laporanKategori"></div>
-      <div class="section"><h3>Semua Transaksi</h3></div><div class="list" id="listLaporan"></div>
-    </div>
-  </div>
-
-  <div id="page-profil" class="page">
-    <div class="wrap">
-      <div class="top"><div><h1>👤 Profil <span>Premium</span></h1><p>Gold Member</p></div></div>
-      <div style="margin-top:18px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:20px;text-align:center">
-        <div class="avatar" style="width:70px;height:70px;font-size:28px;margin:0 auto" id="avatarBesar">U</div>
-        <h3 id="namaProfil" style="margin-top:12px">User</h3><p style="color:#D4AF37;font-size:12px;font-weight:700;margin-top:4px">✦ GOLD MEMBER ✦</p>
-        <p id="emailProfil" style="color:#999;font-size:13px">-</p>
-        <p id="infoProfil" style="color:#999;font-size:13px;margin-top:6px">Memuat...</p>
-        <span class="logout" onclick="doLogout()">🚪 Logout</span>
-      </div>
-      <div style="margin-top:14px;background:rgba(255,255,255,.06);border-radius:18px;padding:18px">
-        <small style="color:#999">GANTI NAMA TAMPILAN</small>
-        <input id="inputNama" placeholder="Nama kamu" style="margin-top:10px;background:#262635;border:1px solid rgba(255,255,255,.1);padding:14px;border-radius:14px;width:100%;color:white">
-        <button class="btn-save" onclick="saveNama()">Simpan Nama ✨</button>
-      </div>
-    </div>
-  </div>
-
+  <div id="page-laporan" class="page"><div class="wrap"><div class="top"><div><h1>📊 Laporan <span>Keuangan</span></h1><p>Hanya data kamu</p></div></div><div class="donut-box" style="margin-top:18px"><h3 style="margin-bottom:12px">Pengeluaran vs Pemasukan</h3><canvas id="donut" width="180" height="180" style="max-width:180px;margin:0 auto"></canvas><div style="display:flex;justify-content:center;gap:20px;margin-top:12px;font-size:13px"><span>🟢 <b id="legendMasuk">0%</b> Masuk</span><span>🔴 <b id="legendKeluar">0%</b> Keluar</span></div></div><div class="section"><h3>Per Kategori</h3></div><div id="laporanKategori"></div><div class="section"><h3>Semua Transaksi</h3></div><div class="list" id="listLaporan"></div></div></div>
+  <div id="page-profil" class="page"><div class="wrap"><div class="top"><div><h1>👤 Profil <span>Premium</span></h1><p>Gold Member</p></div></div><div style="margin-top:18px;background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);border-radius:22px;padding:20px;text-align:center"><div class="avatar" style="width:70px;height:70px;font-size:28px;margin:0 auto" id="avatarBesar">U</div><h3 id="namaProfil" style="margin-top:12px">User</h3><p style="color:#D4AF37;font-size:12px;font-weight:700;margin-top:4px">✦ GOLD MEMBER ✦</p><p id="emailProfil" style="color:#999;font-size:13px">-</p><p id="infoProfil" style="color:#999;font-size:13px;margin-top:6px">Memuat...</p><span class="logout" onclick="doLogout()">🚪 Logout</span></div><div style="margin-top:14px;background:rgba(255,255,255,.06);border-radius:18px;padding:18px"><small style="color:#999">GANTI NAMA TAMPILAN</small><input id="inputNama" placeholder="Nama kamu" style="margin-top:10px;background:#262635;border:1px solid rgba(255,255,255,.1);padding:14px;border-radius:14px;width:100%;color:white"><button class="btn-save" onclick="saveNama()">Simpan Nama ✨</button></div></div></div>
   <button class="fab" onclick="openModal()">+</button>
-  <div class="bottom-nav">
-    <div id="nav-beranda" onclick="showPage('beranda')"><b>🏠<br>Beranda</b></div>
-    <div id="nav-laporan" onclick="showPage('laporan')">📊<br>Laporan</div>
-    <div id="nav-profil" onclick="showPage('profil')">👤<br>Profil</div>
-  </div>
+  <div class="bottom-nav"><div id="nav-beranda" onclick="showPage('beranda')"><b>🏠<br>Beranda</b></div><div id="nav-laporan" onclick="showPage('laporan')">📊<br>Laporan</div><div id="nav-profil" onclick="showPage('profil')">👤<br>Profil</div></div>
 </div>
 
 <div class="modal" id="modal"><div class="sheet">
@@ -151,16 +114,13 @@ const SUPABASE_URL = "https://qlsdbajjzznlmkxbrvcr.supabase.co";
 const SUPABASE_KEY = "sb_publishable_HPvHkGjq5HBxkaaqoOGt6w_5tqffUVp";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 let tipeAktif='pengeluaran', editId=null, allData=[], currentUser=null;
-
+let authMode = 'daftar';
 function showToast(m){const t=document.getElementById('toast');t.innerText=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
 function showPage(p){document.querySelectorAll('#app .page').forEach(e=>e.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.getElementById('nav-beranda').innerHTML=p==='beranda'?'<b>🏠<br>Beranda</b>':'🏠<br>Beranda';document.getElementById('nav-laporan').innerHTML=p==='laporan'?'<b>📊<br>Laporan</b>':'📊<br>Laporan';document.getElementById('nav-profil').innerHTML=p==='profil'?'<b>👤<br>Profil</b>':'👤<br>Profil';window.scrollTo(0,0)}
 function setTipe(t){tipeAktif=t;document.getElementById('btnKeluar').classList.toggle('active',t==='pengeluaran');document.getElementById('btnMasuk').classList.toggle('active',t==='pemasukan')}
 function openModal(){editId=null;document.getElementById('modalTitle').innerText='Tambah Transaksi ✨';document.getElementById('btnHapus').style.display='none';['jumlah','kategori','keterangan','catatan'].forEach(id=>document.getElementById(id).value='');document.getElementById('modal').classList.add('open');document.getElementById('tanggal').value=new Date().toISOString().slice(0,10)}
 function closeModal(){document.getElementById('modal').classList.remove('open')}
 function formatRp(n){return 'Rp '+Number(n||0).toLocaleString('id-ID')}
-
-// === AUTH ===
-async function let authMode = 'daftar';
 function setAuthMode(mode){
   authMode = mode;
   document.getElementById('tabDaftar').style.background = mode==='daftar' ? '#D4AF37' : 'transparent';
@@ -169,7 +129,6 @@ function setAuthMode(mode){
   document.getElementById('tabLogin').style.color = mode==='login' ? '#000' : 'white';
   document.getElementById('btnAuth').innerText = mode==='daftar' ? 'Daftar Akun Baru →' : 'Masuk →';
 }
-
 async function doAuth(){
   const email=document.getElementById('loginEmail').value.trim();
   const pass=document.getElementById('loginPass').value;
@@ -178,18 +137,19 @@ async function doAuth(){
   if(!email||!pass){errEl.style.display='block';errEl.innerText='Isi email & password dulu ya';return}
   if(pass.length<6){errEl.style.display='block';errEl.innerText='Password min 6 huruf';return}
   errEl.style.display='none';
-
   if(authMode==='daftar'){
     let res = await supabaseClient.auth.signUp({email, password:pass});
     if(res.error){errEl.style.display='block';errEl.innerText=res.error.message;return}
     showToast('🎉 Akun dibuat! Sekarang Login ya');
     setAuthMode('login');
   } else {
-    let {data, error} = await supabaseClient.auth.signInWithPassword({email, password:pass});
+    let {error} = await supabaseClient.auth.signInWithPassword({email, password:pass});
     if(error){errEl.style.display='block';errEl.innerText='Password salah / akun belum ada. Coba Daftar dulu.';return}
     if(nama) localStorage.setItem('namaUser_'+email, nama);
     showToast('👋 Selamat datang kembali!');
     checkAuth();
+  }
+}
 async function doLogout(){
   await supabaseClient.auth.signOut();
   currentUser=null;
@@ -218,7 +178,6 @@ async function checkAuth(){
     document.getElementById('app').style.display='none';
   }
 }
-
 function editTx(id){const d=allData.find(x=>x.id===id);if(!d)return;editId=id;document.getElementById('modalTitle').innerText='Edit Transaksi';document.getElementById('btnHapus').style.display='block';setTipe(d.tipe||'pengeluaran');document.getElementById('jumlah').value=d.jumlah;document.getElementById('tanggal').value=(d.tanggal||'').slice(0,10);document.getElementById('kategori').value=d.kategori||'';document.getElementById('keterangan').value=d.keterangan||'';document.getElementById('catatan').value=d.catatan||'';document.getElementById('modal').classList.add('open')}
 function drawDonut(masuk,keluar){
   const c=document.getElementById('donut');const ctx=c.getContext('2d');const total=masuk+keluar;ctx.clearRect(0,0,180,180);
@@ -229,10 +188,8 @@ function drawDonut(masuk,keluar){
   ctx.fillStyle='#1A1A24';ctx.beginPath();ctx.arc(90,90,52,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 14px sans-serif';ctx.fillText(formatRp(masuk-keluar),90,90);ctx.fillStyle='#999';ctx.font='11px sans-serif';ctx.fillText('SISA',90,108);
   document.getElementById('legendMasuk').innerText=Math.round(pMasuk*100)+'%';document.getElementById('legendKeluar').innerText=Math.round(pKeluar*100)+'%';
 }
-async function load(){
-  if(!currentUser) return;
-  const {data}=await supabaseClient.from('budget').select('*').eq('user_id', currentUser.id).order('tanggal',{ascending:false}).limit(100);
-  if(!data) return; allData=data;
+function render(){
+  const data=allData;
   const today=new Date().toISOString().slice(0,10);const thisMonth=today.slice(0,7);
   let mh=0,kh=0,mb=0,kb=0;let perKat={};
   data.forEach(d=>{const tgl=(d.tanggal||'').slice(0,10);if(tgl===today){if(d.tipe==='pemasukan')mh+=Number(d.jumlah);else kh+=Number(d.jumlah)}if(tgl.startsWith(thisMonth)){if(d.tipe==='pemasukan')mb+=Number(d.jumlah);else kb+=Number(d.jumlah);const k=d.kategori||'Lainnya';perKat[k]=(perKat[k]||0)+Number(d.jumlah)*(d.tipe==='pemasukan'?1:-1)}});
@@ -248,13 +205,28 @@ async function load(){
   document.getElementById('laporanKategori').innerHTML=Object.entries(perKat).map(([k,v])=>`<div class="cat-row"><span>✦ ${k}</span><b style="color:${v>=0?'#2EEA8B':'#FF6B8A'}">${formatRp(v)}</b></div>`).join('')||'<p style="text-align:center;color:#888">Belum ada data bulan ini</p>';
   drawDonut(mb,kb);
 }
+async function load(){
+  if(!currentUser) return;
+  const {data}=await supabaseClient.from('budget').select('*').eq('user_id', currentUser.id).order('tanggal',{ascending:false}).limit(100);
+  if(!data) return; allData=data; render();
+}
 async function save(){
   if(!currentUser) return;
   const payload={jumlah:Number(document.getElementById('jumlah').value),tanggal:document.getElementById('tanggal').value,kategori:document.getElementById('kategori').value,keterangan:document.getElementById('keterangan').value,catatan:document.getElementById('catatan').value,tipe:tipeAktif, user_id: currentUser.id};
-  let res;if(editId){res=await supabaseClient.from('budget').update(payload).eq('id',editId).eq('user_id',currentUser.id)}else{res=await supabaseClient.from('budget').insert([payload])}
-  if(res.error){alert(res.error.message);return}closeModal();setTimeout(load,500)
+  if(editId){
+    const idx=allData.findIndex(x=>x.id===editId);
+    if(idx>-1) allData[idx]={...allData[idx], ...payload};
+  } else {
+    allData.unshift({...payload, id: Date.now()});
+  }
+  render(); closeModal(); showToast('✨ Tersimpan!');
+  let res;
+  if(editId){res=await supabaseClient.from('budget').update(payload).eq('id',editId).eq('user_id',currentUser.id)}
+  else{res=await supabaseClient.from('budget').insert([payload])}
+  if(res.error){alert(res.error.message); load(); return}
+  setTimeout(load, 800);
 }
-async function hapus(){if(!confirm('Yakin hapus?'))return;const {error}=await supabaseClient.from('budget').delete().eq('id',editId).eq('user_id',currentUser.id);if(error){alert(error.message);return}closeModal()}
+async function hapus(){if(!confirm('Yakin hapus?'))return;const {error}=await supabaseClient.from('budget').delete().eq('id',editId).eq('user_id',currentUser.id);if(error){alert(error.message);return}closeModal(); allData=allData.filter(x=>x.id!==editId); render();}
 function saveNama(){const n=document.getElementById('inputNama').value;if(!currentUser) return;localStorage.setItem('namaUser_'+currentUser.email,n);document.getElementById('namaUser').innerText=n;document.getElementById('namaProfil').innerText=n;alert('Nama tersimpan! ✨')}
 let realtimeStarted=false;
 function startRealtime(){
