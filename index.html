@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BudgetZzz• Wallet</title>
+<title>BudgetZzz • Wallet</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
@@ -35,7 +35,6 @@ input:focus{border-color:var(--yellow)}
 .icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:16px;color:var(--text)}
 .hamburger{display:none}
 .page{display:none}.page.active{display:block}
-/* BOTTOM NAV - ala Payno / Money Lover, ganti FAB */
 .bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;align-items:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));}
 .bottomnav button{border:none;background:none;cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 10px;border-radius:12px}
 .bottomnav button.active{color:var(--navy)}
@@ -52,7 +51,6 @@ input:focus{border-color:var(--yellow)}
 #toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-80px);background:#0B1F3A;color:#fff;padding:11px 18px;border-radius:20px;font-size:13px;transition:.3s;z-index:80}#toast.show{transform:translateX(-50%) translateY(0)}
 .chat-bubble{background:var(--input);border-radius:16px;padding:12px;margin-bottom:10px;font-size:13px;line-height:1.5}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:35}.overlay.show{display:block}
-/* HERO FIX - tidak kepotong lagi */
 .hero{background:linear-gradient(135deg,#002B5C 0%,#00448C 65%,#0066C7 100%);color:#fff;border-radius:22px;padding:20px;position:relative}
 .hero h2{font-size:34px;font-weight:800;margin:6px 0;word-break:break-word}
 .hero .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:16px}
@@ -95,7 +93,7 @@ input:focus{border-color:var(--yellow)}
 <div class="layout">
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
 <aside class="sidebar" id="sidebar">
-<div class="logo"><div style="width:38px;height:38px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#002B5C;font-size:18px">B</div><div><b style="font-size:18px">Budget Flow</b><br><span style="font-size:10px;background:#FFD100;color:#002B5C;padding:2px 7px;border-radius:6px;font-weight:800">PREMIUM</span></div></div>
+<div class="logo"><div style="width:38px;height:38px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#002B5C;font-size:18px">B</div><div><b style="font-size:18px">BudgetZzz</b></div></div>
 <div style="padding:14px 6px 0;display:flex;gap:10px;align-items:center"><div style="width:40px;height:40px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#002B5C" id="avatarSide">U</div><div><b id="namaSide">User</b><br><small style="color:#B8C8DD" id="userSide">@user</small></div></div>
 <nav class="menu">
 <button id="m-beranda" class="active" onclick="go('beranda')"><span>🏠</span> Beranda</button>
@@ -116,13 +114,12 @@ input:focus{border-color:var(--yellow)}
 </div>
 <div class="wrap">
 
-<!-- BERANDA -->
 <div id="page-beranda" class="page active">
 <div class="hero">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:2px;opacity:.75">SALDO • <span id="labelBulan">-</span></span><span onclick="toggleHide()" style="cursor:pointer;font-size:18px" id="eyeIcon">🔓</span></div>
 <p style="font-size:12px;opacity:.8;margin-top:14px">Total Saldo Gabungan</p>
 <h2 id="saldoTotal">Rp0</h2>
-<p style="font-size:12px;opacity:.85">Halo, <b id="haloNama">User</b> 👋 •Web Orang keren.</p>
+<p style="font-size:12px;opacity:.85">Halo, <b id="haloNama">User</b> 👋 • Web Orang keren.</p>
 <div class="row">
 <div class="mini"><small>↓ PEMASUKAN BULAN INI</small><b id="masukBulan">Rp0</b></div>
 <div class="mini"><small>↑ PENGELUARAN BULAN INI</small><b id="keluarBulan">Rp0</b></div>
@@ -147,7 +144,6 @@ input:focus{border-color:var(--yellow)}
 <div style="margin-top:12px" id="listTxHarian"></div>
 </div>
 
-<!-- ANGGARAN -->
 <div id="page-anggaran" class="page">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2 style="font-size:28px;font-weight:800">Anggaran</h2><p style="color:var(--muted);font-size:13px">50 / 20 / 20 / 10 • Sisa otomatis berkurang</p></div><button onclick="openBudget()" style="background:var(--navy);color:#fff;border:none;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Set Budget</button></div>
 <div class="donut-box" style="margin-top:14px">
@@ -170,7 +166,6 @@ input:focus{border-color:var(--yellow)}
 </div>
 </div>
 
-<!-- LAPORAN -->
 <div id="page-laporan" class="page">
 <h2 style="font-size:28px;font-weight:800">Laporan</h2><p style="color:var(--muted);font-size:13px">Rekening Koran • Cash Flow • Export tanpa print</p>
 <div class="card" style="margin-top:14px">
@@ -183,7 +178,6 @@ input:focus{border-color:var(--yellow)}
 <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><h3>🧾 Rekening Koran</h3><b id="totalMutasi">Rp0</b></div><div style="margin-top:12px" id="listStatement"></div></div>
 </div>
 
-<!-- AI -->
 <div id="page-ai" class="page">
 <h2 style="font-size:28px;font-weight:800">Asisten AI ✦</h2><p style="color:var(--muted);font-size:13px">Ketik bebas, otomatis tercatat. Coba: <i>"makan 10 ribu cash"</i></p>
 <div class="card" style="margin-top:14px"><div class="chat-bubble"><b>Halo! 👋</b><br>Ketik contoh:<br>• <i>"makan siang 30rb cash"</i><br>• <i>"gaji satu juta lima ratus bca"</i><br>• <i>"belanja 50 ribu tunai"</i></div><div id="chatBox"></div>
@@ -191,7 +185,6 @@ input:focus{border-color:var(--yellow)}
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip" onclick="quickAI('makan 10 ribu cash')">🍽️ Makan 10rb Cash</span><span class="chip" onclick="quickAI('belanja 50 ribu cash')">🛒 Belanja Cash</span><span class="chip" onclick="quickAI('gaji satu juta bca')">💰 Gaji BCA</span></div>
 </div></div>
 
-<!-- PROFIL -->
 <div id="page-profil" class="page">
 <div class="card" style="text-align:center"><div style="width:70px;height:70px;background:linear-gradient(135deg,#002B5C,#00448C);border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD100" id="avatarBesar">U</div><h3 id="namaProfil" style="margin-top:10px">User</h3><p id="emailProfil" style="color:var(--muted)">-</p><p id="infoProfil" style="color:var(--muted);font-size:13px"></p><button class="btn" style="margin-top:14px;background:#FEE2E2;color:#E11D48" onclick="doLogout()">Logout</button></div>
 <div class="card" style="margin-top:12px"><small>GANTI NAMA TAMPILAN</small><input id="inputNama" placeholder="Nama"><button class="btn btn-yellow" onclick="saveNama()">Simpan</button></div>
@@ -200,7 +193,6 @@ input:focus{border-color:var(--yellow)}
 </div>
 </main>
 </div>
-<!-- BOTTOM NAV MOBILE -->
 <nav class="bottomnav" id="bottomNav">
 <button onclick="go('beranda')" id="bn-beranda" class="active"><span style="font-size:20px">🏠</span>Beranda</button>
 <button onclick="go('anggaran')" id="bn-anggaran"><span style="font-size:20px">🧾</span>Anggaran</button>
@@ -242,7 +234,7 @@ input:focus{border-color:var(--yellow)}
 <div class="modal" id="modalSukses"><div class="sheet" style="text-align:center">
 <div style="font-size:50px">✅</div><h2>Transaksi Sukses!</h2>
 <div style="border:1px solid var(--border);border-radius:16px;padding:16px;margin:14px 0;text-align:left">
-<div style="text-align:center"><b>BUDGETZzz</b></div><hr style="border:1px dashed #ddd;margin:12px 0">
+<div style="text-align:center"><b>BUDGETZZZ</b></div><hr style="border:1px dashed #ddd;margin:12px 0">
 <div style="display:flex;justify-content:space-between"><span>Tipe</span><b id="invTipe">-</b></div>
 <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Kategori</span><b id="invKategori">-</b></div>
 <div style="display:flex;justify-content:space-between;margin-top:8px"><span>Sumber</span><b id="invSumber">-</b></div>
@@ -283,7 +275,6 @@ function closeModal(){document.getElementById('modal').classList.remove('open')}
 function fillSumberSelect(){document.getElementById('sumberSelect').innerHTML=sumberList.map(s=>`<option>${s}</option>`).join('')}
 function addSumber(){const n=prompt('Nama sumber dana baru (misal: DANA / GOPAY):');if(!n)return;sumberList.push(n.toUpperCase());localStorage.setItem('bf_sumber',JSON.stringify(sumberList));renderSumber();showToast('Sumber dana ditambah!')}
 function editSaldoAwal(s,e){e.stopPropagation();let cur=getSaldoAwal()[s]||0;let v=prompt('Saldo awal '+s+' sekarang:',cur);if(v===null)return;let awal=getSaldoAwal();awal[s]=Number(v)||0;setSaldoAwal(awal);render();showToast('Saldo awal '+s+' diubah jadi '+fmt(awal[s]))}
-// FIX SUMBER DANA: ambil sumber dari kolom sumber, kalo ga ada ambil dari catatan "Sumber: X"
 function resolveSumber(d){
   if(d.sumber && d.sumber!=='MANDIRI' || (d.sumber && !String(d.catatan||'').includes('Sumber:'))) return d.sumber||'CASH';
   let m=String(d.catatan||'').match(/Sumber:\s*([A-Z]+)/i);
@@ -323,7 +314,6 @@ function parseAmount(txt){
 function quickAI(txt){document.getElementById('chatInput').value=txt;sendAI()}
 function sendAI(){const inp=document.getElementById('chatInput');const txt=inp.value.trim();if(!txt)return;document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble" style="background:#FFF8D6;text-align:right">${txt}</div>`;inp.value='';const angka=parseAmount(txt);const isMasuk=/gaji|bonus|masuk|dapat|transfer masuk/i.test(txt);let sumber='CASH';if(/bca/i.test(txt))sumber='BCA';else if(/mandiri/i.test(txt))sumber='MANDIRI';else if(/cash|tunai|dompet/i.test(txt))sumber='CASH';else if(sumberList[0])sumber=sumberList[0];const kat=(/makan/i.test(txt)?'Makanan':/belanja/i.test(txt)?'Belanja':/transport|grab|gojek|bensin/i.test(txt)?'Transportasi':/gaji/i.test(txt)?'Gaji':'Lainnya');if(angka>0){const payload={jumlah:angka,tanggal:new Date().toISOString().slice(0,10),kategori:kat,keterangan:txt,tipe:isMasuk?'pemasukan':'pengeluaran',sumber:sumber,user_id:currentUser.id,catatan:txt};saveToSupabase(payload).then(()=>{document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble">✅ Oke! Dicatat: <b>${kat} ${fmt(angka)}</b> • Sumber: <b>${sumber}</b> • ${isMasuk?'Pemasukan':'Pengeluaran'} • Saldo ${sumber} sekarang ${isMasuk?'nambah':'berkurang'} ${fmt(angka)}</div>`})}else{document.getElementById('chatBox').innerHTML+=`<div class="chat-bubble">Hmm, kasih nominalnya dong, contoh: "makan 30rb cash"</div>`}}
 async function saveToSupabase(payload){let res=await supabaseClient.from('budget').insert([payload]);if(res.error && res.error.message.toLowerCase().includes('sumber')){const {sumber,...rest}=payload;rest.catatan=(payload.catatan||'')+' | Sumber: '+sumber;res=await supabaseClient.from('budget').insert([rest])}if(res.error){alert('Gagal simpan: '+res.error.message);load();return res}load();return res}
-// EXPORT TANPA PRINT - pakai jsPDF + CSV, langsung download
 function openExport(){
   let today=new Date().toISOString().slice(0,10);
   document.getElementById('expFrom').value=today.slice(0,7)+'-01';
@@ -353,16 +343,16 @@ function doExport(){
     let keluar=list.filter(x=>x.tipe==='pengeluaran').reduce((a,b)=>a+Number(b.jumlah),0);
     csv+=`\nTOTAL PEMASUKAN;;;;;${masuk}\nTOTAL PENGELUARAN;;;;;${keluar}\nSALDO;;;;;${masuk-keluar}\n`;
     let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8;'});
-    let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`BudgetFlow_${from}_sd_${to}.csv`;a.click();
+    let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`BudgetZzz_${from}_sd_${to}.csv`;a.click();
   }else{
     const {jsPDF}=window.jspdf;let doc=new jsPDF();
-    doc.setFontSize(16);doc.setTextColor(0,43,92);doc.text('Budget Flow - Laporan Keuangan',14,14);
+    doc.setFontSize(16);doc.setTextColor(0,43,92);doc.text('BudgetZzz - Laporan Keuangan',14,14);
     doc.setFontSize(10);doc.setTextColor(120,120,120);doc.text(`Periode: ${from} s/d ${to} • ${currentUser?currentUser.name:''}`,14,21);
     let masuk=list.filter(x=>x.tipe==='pemasukan').reduce((a,b)=>a+Number(b.jumlah),0);
     let keluar=list.filter(x=>x.tipe==='pengeluaran').reduce((a,b)=>a+Number(b.jumlah),0);
     doc.setFontSize(11);doc.setTextColor(0,0,0);doc.text(`Pemasukan: Rp${masuk.toLocaleString('id-ID')}   Pengeluaran: Rp${keluar.toLocaleString('id-ID')}   Saldo: Rp${(masuk-keluar).toLocaleString('id-ID')}`,14,30);
     doc.autoTable({startY:36,head:[['Tanggal','Tipe','Kategori','Sumber','Jumlah']],body:list.map(d=>[(d.tanggal||'').slice(0,10),d.tipe,d.kategori||'',resolveSumber(d),'Rp'+Number(d.jumlah).toLocaleString('id-ID')]),styles:{fontSize:9},headStyles:{fillColor:[0,43,92]}});
-    doc.save(`BudgetFlow_${from}_sd_${to}.pdf`);
+    doc.save(`BudgetZzz_${from}_sd_${to}.pdf`);
   }
   closeExport();showToast('Export berhasil di-download!');
 }
@@ -372,7 +362,6 @@ function catTotal(catList,month){let s=0;allData.forEach(d=>{if(catList.includes
 function render(){
   const today=new Date().toISOString().slice(0,10);const thisMonth=today.slice(0,7);let mb=0,kb=0;let monthly={};let dataFiltered=allData;
   if(filterSumberAktif) dataFiltered=allData.filter(d=>resolveSumber(d)===filterSumberAktif);
-  // Total saldo = total semua wallet (saldo awal + masuk - keluar semua sumber)
   let byWallet=calcSumber();let totalSaldo=Object.values(byWallet).reduce((a,b)=>a+b.saldo,0);
   allData.forEach(d=>{const m=(d.tanggal||'').slice(0,7);monthly[m]=monthly[m]||{masuk:0,keluar:0};if(d.tipe==='pemasukan')monthly[m].masuk+=Number(d.jumlah);else monthly[m].keluar+=Number(d.jumlah);if((d.tanggal||'').startsWith(thisMonth)){if(d.tipe==='pemasukan')mb+=Number(d.jumlah);else kb+=Number(d.jumlah)}});
   document.getElementById('saldoTotal').innerText=hideVal(totalSaldo);
