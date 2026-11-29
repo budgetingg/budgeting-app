@@ -70,9 +70,33 @@ input:focus{border-color:var(--yellow)}
 .wallet-card .edit{position:absolute;top:6px;right:8px;font-size:12px;opacity:.6}
 @media(max-width:860px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.hamburger{display:block}}
 @media(max-width:520px){.wrap{padding:12px;padding-bottom:130px}.hero h2{font-size:30px}.hero .row{grid-template-columns:1fr 1fr}.hero .mini:last-child{grid-column:1/-1}.donut-box{flex-direction:column;text-align:center}.legend{width:100%}}
+/* === ANIMASI OPEN WEB + SLIDE === */
+#splash{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#002B5C,#00448C);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s, visibility .5s}
+#splash.hide{opacity:0;visibility:hidden}
+.splash-logo{width:80px;height:80px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:38px;color:#002B5C;animation:splashPop .7s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.splash-text{font-size:32px;font-weight:800;margin-top:16px;animation:splashUp .7s .15s both;letter-spacing:-.5px}
+.splash-sub{font-size:13px;opacity:.8;margin-top:6px;animation:splashUp .7s .3s both}
+.splash-bar{width:140px;height:4px;background:rgba(255,255,255,.2);border-radius:20px;margin-top:22px;overflow:hidden}
+.splash-bar i{display:block;height:100%;width:40%;background:#FFD100;border-radius:20px;animation:splashLoad 1.1s ease-in-out infinite}
+@keyframes splashPop{from{transform:scale(.5) translateY(30px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+@keyframes splashUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes splashLoad{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+.page.active{animation:pageSlide .35s ease both}
+@keyframes pageSlide{from{transform:translateX(24px);opacity:0}to{transform:translateX(0);opacity:1}}
+.hero{animation:cardUp .5s ease both}
+@keyframes cardUp{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal.open .sheet{animation:sheetUp .35s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.fab-center:active{transform:rotate(90deg) scale(.9);transition:.2s}
 </style>
 </head>
 <body>
+<div id="splash">
+  <div class="splash-logo">B</div>
+  <div class="splash-text">BudgetZzz</div>
+  <div class="splash-sub">Atur uangmu, raih tujuanmu.</div>
+  <div class="splash-bar"><i></i></div>
+</div>
 <div id="toast">Update!</div>
 <div id="page-login" class="page active"><div class="wrap" style="max-width:440px;padding-top:40px">
 <div class="card" style="padding:28px;text-align:center">
@@ -403,6 +427,9 @@ async function save(){
 }
 async function hapus(){if(!confirm('Yakin hapus?'))return;const {error}=await supabaseClient.from('budget').delete().eq('id',editId).eq('user_id',currentUser.id);if(error){alert(error.message);return}closeModal();allData=allData.filter(x=>String(x.id)!==String(editId));render()}
 function saveNama(){const n=document.getElementById('inputNama').value.trim();if(!n||!currentUser)return;localStorage.setItem('bf_display_'+currentUser.name.toLowerCase(),n);document.getElementById('namaProfil').innerText=n;document.getElementById('namaSide').innerText=n;document.getElementById('haloNama').innerText=n;alert('Tersimpan!')}
+// Animasi splash open web
+window.addEventListener('load', ()=>{setTimeout(()=>{let s=document.getElementById('splash');if(s) s.classList.add('hide')},1400)});
+setTimeout(()=>{let s=document.getElementById('splash');if(s) s.classList.add('hide')},2500);
 checkAuth();
 </script>
 </body>
