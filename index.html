@@ -495,5 +495,107 @@ try{
 })();
 </script>
 
+
+<style id="budgetzzz-release-styles">
+#bzReleaseOverlay{position:fixed;inset:0;z-index:99990;background:rgba(5,18,35,.62);display:none;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}
+#bzReleaseOverlay.show{display:flex}
+#bzReleaseCard{width:min(100%,430px);max-height:85vh;overflow:auto;background:var(--card,#fff);color:var(--text,#0B1F3A);border:1px solid var(--border,#E6EAF0);border-radius:22px;padding:22px;box-shadow:0 24px 80px rgba(0,0,0,.25)}
+#bzReleaseCard .bzr-mark{width:54px;height:54px;border-radius:17px;background:rgba(255,209,0,.18);display:grid;place-items:center;margin:0 auto 12px;color:#9A7100;font-size:25px}
+#bzReleaseCard h2{text-align:center;font-size:20px;margin-bottom:6px}
+#bzReleaseCard .bzr-version{text-align:center;color:var(--muted,#7A8696);font-size:12px;margin-bottom:16px}
+#bzReleaseCard .bzr-message{font-size:13px;line-height:1.65;margin-bottom:12px}
+#bzReleaseCard .bzr-changes{font-size:13px;line-height:1.8;padding-left:20px;margin:8px 0 18px}
+#bzReleaseCard .bzr-actions{display:grid;gap:9px}
+#bzReleaseCard .bzr-secondary{background:var(--input,#F6F8FB);color:var(--text,#0B1F3A);border:1px solid var(--border,#E6EAF0)}
+#bzReleaseLock{position:fixed;inset:0;z-index:99980;background:var(--bg,#F2F4F7);color:var(--text,#0B1F3A);display:none;align-items:center;justify-content:center;padding:24px;text-align:center}
+#bzReleaseLock.show{display:flex}
+#bzReleaseLock .bzr-lock-card{width:min(100%,420px);background:var(--card,#fff);border:1px solid var(--border,#E6EAF0);border-radius:22px;padding:26px;box-shadow:0 16px 50px rgba(0,0,0,.12)}
+#bzReleaseLock h2{font-size:21px;margin:12px 0 8px}#bzReleaseLock p{font-size:13px;line-height:1.65;color:var(--muted,#7A8696);margin-bottom:18px}
+</style>
+<div id="bzReleaseOverlay" role="dialog" aria-modal="true" aria-labelledby="bzReleaseTitle">
+  <section id="bzReleaseCard">
+    <div class="bzr-mark" aria-hidden="true">↻</div>
+    <h2 id="bzReleaseTitle">Pembaruan BudgetZzz tersedia</h2>
+    <div class="bzr-version" id="bzReleaseVersion"></div>
+    <div class="bzr-message" id="bzReleaseMessage"></div>
+    <strong style="font-size:13px">Yang baru</strong>
+    <ul class="bzr-changes" id="bzReleaseChanges"></ul>
+    <div class="bzr-actions">
+      <button class="btn btn-yellow" id="bzReleaseUpdateBtn" type="button">Muat versi terbaru</button>
+      <button class="btn bzr-secondary" id="bzReleaseLaterBtn" type="button">Nanti saja</button>
+    </div>
+  </section>
+</div>
+<div id="bzReleaseLock" role="alertdialog" aria-modal="true" aria-labelledby="bzReleaseLockTitle">
+  <section class="bzr-lock-card">
+    <div class="bzr-mark" aria-hidden="true" style="margin-left:auto;margin-right:auto">⬆</div>
+    <h2 id="bzReleaseLockTitle">Update wajib diperlukan</h2>
+    <p id="bzReleaseLockMessage">Versi BudgetZzz yang digunakan sudah tidak didukung. Muat versi terbaru untuk melanjutkan.</p>
+    <div class="bzr-version" id="bzReleaseLockVersion"></div>
+    <button class="btn btn-yellow" id="bzReleaseLockBtn" type="button">Perbarui aplikasi sekarang</button>
+    <button class="btn btn-light" id="bzReleaseRetryBtn" type="button" style="margin-top:9px">Periksa kembali</button>
+  </section>
+</div>
+<script id="budgetzzz-release-check">
+/* BUDGETZZ_RELEASE_CHECK_V1 — announcement + minimum-version enforcement. Does not touch finance data. */
+(function(){
+  const APP_VERSION='1.0.0'; // Bump this value whenever a new HTML build is deployed.
+  const RELEASE_TABLE='budgetzzz_app_release';
+  const DISMISSED_KEY='bz_release_dismissed_version';
+  let latestRelease=null;
+  const $=id=>document.getElementById(id);
+  function compareVersion(a,b){
+    const aa=String(a||'0').split('.').map(x=>parseInt(x,10)||0);
+    const bb=String(b||'0').split('.').map(x=>parseInt(x,10)||0);
+    for(let i=0;i<Math.max(aa.length,bb.length);i++){const x=aa[i]||0,y=bb[i]||0;if(x>y)return 1;if(x<y)return -1;}return 0;
+  }
+  function reloadLatest(){
+    const v=latestRelease&&latestRelease.version?latestRelease.version:Date.now().toString();
+    const u=new URL(location.href);u.searchParams.set('bzv',v);location.replace(u.toString());
+  }
+  function showLock(release){
+    $('bzReleaseLockMessage').textContent=release.message||'Versi BudgetZzz yang digunakan sudah tidak didukung. Muat versi terbaru untuk melanjutkan.';
+    $('bzReleaseLockVersion').textContent='Versi aplikasi: '+APP_VERSION+' • Versi minimum: '+(release.min_version||release.version);
+    $('bzReleaseLock').classList.add('show');
+    $('bzReleaseOverlay').classList.remove('show');
+  }
+  function showAnnouncement(release){
+    $('bzReleaseTitle').textContent=release.title||'Pembaruan BudgetZzz tersedia';
+    $('bzReleaseVersion').textContent='Versi terbaru '+release.version;
+    $('bzReleaseMessage').textContent=release.message||'Ada pembaruan untuk BudgetZzz.';
+    const changes=Array.isArray(release.changelog)?release.changelog:[];
+    $('bzReleaseChanges').replaceChildren();
+    (changes.length?changes:['Peningkatan dan perbaikan aplikasi.']).forEach(item=>{const li=document.createElement('li');li.textContent=String(item);$('bzReleaseChanges').appendChild(li)});
+    $('bzReleaseOverlay').classList.add('show');
+    $('bzReleaseLaterBtn').style.display=release.force_update?'none':'';
+  }
+  async function checkRelease(){
+    try{
+      if(typeof supabaseClient==='undefined'||!supabaseClient) return;
+      const {data,error}=await supabaseClient.from(RELEASE_TABLE).select('version,min_version,title,message,changelog,force_update,active,published_at').eq('id',1).maybeSingle();
+      if(error){console.warn('BudgetZzz release check:',error.message);return;}
+      if(!data||!data.active)return;
+      latestRelease=data;
+      const min=data.min_version||data.version||APP_VERSION;
+      const needsMandatory=compareVersion(APP_VERSION,min)<0||(data.force_update===true&&compareVersion(APP_VERSION,data.version)<0);
+      if(needsMandatory){showLock(data);return;}
+      const isNewer=compareVersion(data.version,APP_VERSION)>0;
+      const dismissed=localStorage.getItem(DISMISSED_KEY);
+      if(isNewer&&dismissed!==data.version)showAnnouncement(data);
+    }catch(err){console.warn('BudgetZzz release check failed:',err);}
+  }
+  $('bzReleaseUpdateBtn').addEventListener('click',reloadLatest);
+  $('bzReleaseLockBtn').addEventListener('click',reloadLatest);
+  $('bzReleaseRetryBtn').addEventListener('click',checkRelease);
+  $('bzReleaseLaterBtn').addEventListener('click',function(){
+    if(latestRelease&&latestRelease.version)localStorage.setItem(DISMISSED_KEY,latestRelease.version);
+    $('bzReleaseOverlay').classList.remove('show');
+  });
+  window.BudgetZzzCheckRelease=checkRelease;
+  // Check even on the login screen; if the release table is temporarily unreachable, do not lock users out.
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(checkRelease,900),{once:true});
+  else setTimeout(checkRelease,900);
+})();
+</script>
 </body>
 </html>
