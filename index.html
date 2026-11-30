@@ -372,14 +372,51 @@ async function save(){
 }
 async function hapus(){if(!confirm('Yakin hapus?'))return;const {error}=await supabaseClient.from('budget').delete().eq('id',editId).eq('user_id',currentUser.id);if(error){alert(error.message);return}closeModal();allData=allData.filter(x=>String(x.id)!==String(editId));render()}
 function saveNama(){const n=sanitize(document.getElementById('inputNama').value.trim());if(!n||!currentUser)return;localStorage.setItem('bf_display_'+currentUser.name.toLowerCase(),n);document.getElementById('namaProfil').innerText=n;document.getElementById('namaSide').innerText=n;document.getElementById('haloNama').innerText=n;alert('Tersimpan!')}
-document.getElementById('strukFile')?.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{let img=document.getElementById('strukLanjutan file-nya, sambung dari yang kepotong tadi. Jangan copy ulang dari atas, copy yang ini aja tempel di paling bawah file lu, ganti bagian yang kepotong:
 
-```js
-document.getElementById('strukFile')?.addEventListener('change',e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=ev=>{let img=document.getElementById('strukPreview');img.src=ev.target.result;img.style.display='block'};r.readAsDataURL(f)});
-window.addEventListener('load', ()=>{setTimeout(()=>{let s=document.getElementById('splash');if(s)s.classList.add('hide')},1200)});
-setTimeout(()=>{let s=document.getElementById('splash');if(s)s.classList.add('hide')},2500);
-document.addEventListener('gesturestart', e => e.preventDefault());document.addEventListener('gesturechange', e => e.preventDefault());document.addEventListener('gestureend', e => e.preventDefault());document.addEventListener('dblclick', e => e.preventDefault(), {passive:false});document.addEventListener('touchmove', e => { if(e.touches.length > 1) e.preventDefault(); }, {passive:false});
-checkAuth();
+document.getElementById('strukFile')?.addEventListener('change',function(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=function(ev){
+    const img=document.getElementById('strukPreview');
+    if(img){img.src=ev.target.result;img.style.display='block'}
+  };
+  r.readAsDataURL(f);
+});
+
+function dismissSplash(){
+  const s=document.getElementById('splash');
+  if(!s)return;
+  s.classList.add('hide');
+  setTimeout(function(){s.style.display='none'},550);
+}
+
+window.addEventListener('DOMContentLoaded',function(){setTimeout(dismissSplash,600)});
+window.addEventListener('load',function(){setTimeout(dismissSplash,900)});
+setTimeout(dismissSplash,2200);
+
+window.addEventListener('error',function(err){
+  console.error('Error:',err.message||err);
+  dismissSplash();
+});
+window.addEventListener('unhandledrejection',function(err){
+  console.error('Promise Error:',err.reason||err);
+  dismissSplash();
+});
+
+document.addEventListener('gesturestart',function(e){e.preventDefault()});
+document.addEventListener('gesturechange',function(e){e.preventDefault()});
+document.addEventListener('gestureend',function(e){e.preventDefault()});
+document.addEventListener('dblclick',function(e){e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',function(e){if(e.touches.length>1)e.preventDefault()},{passive:false});
+
+try{
+  checkAuth();
+}catch(err){
+  console.error('checkAuth error:',err);
+  const loginPage=document.getElementById('page-login');
+  if(loginPage)loginPage.style.display='block';
+  dismissSplash();
+}
 </script>
 </body>
 </html>
