@@ -70,10 +70,9 @@ input:focus{border-color:var(--yellow)}
 .wallet-card .edit{position:absolute;top:6px;right:8px;font-size:12px;opacity:.6}
 @media(max-width:860px){.sidebar{transform:translateX(-100%)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.hamburger{display:block}}
 @media(max-width:520px){.wrap{padding:12px;padding-bottom:130px}.hero h2{font-size:30px}.hero .row{grid-template-columns:1fr 1fr}.hero .mini:last-child{grid-column:1/-1}.donut-box{flex-direction:column;text-align:center}.legend{width:100%}}
-/* === ANIMASI OPEN WEB + SLIDE === */
 #splash{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#002B5C,#00448C);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;transition:opacity .5s, visibility .5s}
 #splash.hide{opacity:0;visibility:hidden}
-.splash-logo{width:80px;height:80px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:38px;color:#002B5C;animation:splashPop .7s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.splash-logo{width:110px;height:110px;border-radius:28px;object-fit:cover;animation:splashPop .7s cubic-bezier(.2,1.4,.4,1) both;box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .splash-text{font-size:32px;font-weight:800;margin-top:16px;animation:splashUp .7s .15s both;letter-spacing:-.5px}
 .splash-sub{font-size:13px;opacity:.8;margin-top:6px;animation:splashUp .7s .3s both}
 .splash-bar{width:140px;height:4px;background:rgba(255,255,255,.2);border-radius:20px;margin-top:22px;overflow:hidden}
@@ -92,7 +91,7 @@ input:focus{border-color:var(--yellow)}
 </head>
 <body>
 <div id="splash">
-  <div class="splash-logo">B</div>
+  <img src="logo.jpg" class="splash-logo" alt="BudgetZzz">
   <div class="splash-text">BudgetZzz</div>
   <div class="splash-sub">Atur uangmu, raih tujuanmu.</div>
   <div class="splash-bar"><i></i></div>
@@ -100,7 +99,7 @@ input:focus{border-color:var(--yellow)}
 <div id="toast">Update!</div>
 <div id="page-login" class="page active"><div class="wrap" style="max-width:440px;padding-top:40px">
 <div class="card" style="padding:28px;text-align:center">
-<div style="width:64px;height:64px;background:linear-gradient(135deg,#002B5C,#00448C);border-radius:18px;margin:0 auto;display:flex;align-items:center;justify-content:center"><span style="width:32px;height:32px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#002B5C;font-size:18px">B</span></div>
+<img src="logo.jpg" style="width:90px;height:90px;border-radius:22px;object-fit:cover;margin:0 auto;display:block" alt="BudgetZzz">
 <h1 style="font-size:30px;margin-top:14px;font-weight:800">BudgetZzz</h1><p style="color:var(--muted);font-size:13px;margin-top:4px">Catatan keuangan rasa aplikasi bank.</p>
 <h2 style="font-size:20px;margin:20px 0 4px;text-align:left">Selamat Datang</h2>
 <p style="color:var(--muted);text-align:left;font-size:13px;margin-bottom:16px">Silakan masuk ke akun Anda.</p>
@@ -117,7 +116,7 @@ input:focus{border-color:var(--yellow)}
 <div class="layout">
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
 <aside class="sidebar" id="sidebar">
-<div class="logo"><div style="width:38px;height:38px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#002B5C;font-size:18px">B</div><div><b style="font-size:18px">BudgetZzz</b></div></div>
+<div class="logo"><img src="logo.jpg" style="width:38px;height:38px;border-radius:10px;object-fit:cover" alt="Logo"><div><b style="font-size:18px">BudgetZzz</b></div></div>
 <div style="padding:14px 6px 0;display:flex;gap:10px;align-items:center"><div style="width:40px;height:40px;background:#FFD100;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#002B5C" id="avatarSide">U</div><div><b id="namaSide">User</b><br><small style="color:#B8C8DD" id="userSide">@user</small></div></div>
 <nav class="menu">
 <button id="m-beranda" class="active" onclick="go('beranda')"><span>🏠</span> Beranda</button>
@@ -427,7 +426,6 @@ async function save(){
 }
 async function hapus(){if(!confirm('Yakin hapus?'))return;const {error}=await supabaseClient.from('budget').delete().eq('id',editId).eq('user_id',currentUser.id);if(error){alert(error.message);return}closeModal();allData=allData.filter(x=>String(x.id)!==String(editId));render()}
 function saveNama(){const n=document.getElementById('inputNama').value.trim();if(!n||!currentUser)return;localStorage.setItem('bf_display_'+currentUser.name.toLowerCase(),n);document.getElementById('namaProfil').innerText=n;document.getElementById('namaSide').innerText=n;document.getElementById('haloNama').innerText=n;alert('Tersimpan!')}
-// Animasi splash open web
 window.addEventListener('load', ()=>{setTimeout(()=>{let s=document.getElementById('splash');if(s) s.classList.add('hide')},1400)});
 setTimeout(()=>{let s=document.getElementById('splash');if(s) s.classList.add('hide')},2500);
 checkAuth();
