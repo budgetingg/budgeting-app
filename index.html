@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>BudgetZzz • Wallet</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -9,6 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif}
+html,body{touch-action:manipulation;overscroll-behavior:none;-webkit-text-size-adjust:100%}
+input,select,textarea{font-size:16px}
 :root{--bg:#F2F4F7;--card:#fff;--text:#0B1F3A;--muted:#7A8696;--border:#E6EAF0;--input:#F6F8FB;--sidebar:#002B5C;--sidebar-text:#B8C8DD;--navy:#002B5C;--navy2:#00448C;--yellow:#FFD100}
 body.dark{--bg:#071426;--card:#0E2442;--text:#EDF2F7;--muted:#8A9AB0;--border:#1E3A5F;--input:#0B1F3A;--sidebar:#041528}
 body{background:var(--bg);color:var(--text)}
@@ -111,7 +113,6 @@ input:focus{border-color:var(--yellow)}
 <button onclick="setMode()" id="btnMode" style="width:100%;margin-top:12px;background:var(--input);border:none;padding:13px;border-radius:12px;color:var(--muted)">Belum punya akun? <b style="color:#002B5C">Daftar sekarang</b></button>
 <p id="loginError" style="color:#E11D48;font-size:13px;display:none;margin-top:10px"></p>
 </div></div></div>
-
 <div id="app">
 <div class="layout">
 <div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
@@ -136,7 +137,6 @@ input:focus{border-color:var(--yellow)}
 <div style="display:flex;gap:8px"><button class="icon-btn" onclick="toggleDark()">🌙</button><button class="icon-btn" onclick="load()">↻</button><button class="icon-btn" onclick="toggleHide()">👁️</button></div>
 </div>
 <div class="wrap">
-
 <div id="page-beranda" class="page active">
 <div class="hero">
 <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:2px;opacity:.75">SALDO • <span id="labelBulan">-</span></span><span onclick="toggleHide()" style="cursor:pointer;font-size:18px" id="eyeIcon">🔓</span></div>
@@ -166,7 +166,6 @@ input:focus{border-color:var(--yellow)}
 </div>
 <div style="margin-top:12px" id="listTxHarian"></div>
 </div>
-
 <div id="page-anggaran" class="page">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><h2 style="font-size:28px;font-weight:800">Anggaran</h2><p style="color:var(--muted);font-size:13px">50 / 20 / 20 / 10 • Sisa otomatis berkurang</p></div><button onclick="openBudget()" style="background:var(--navy);color:#fff;border:none;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;white-space:nowrap">+ Set Budget</button></div>
 <div class="donut-box" style="margin-top:14px">
@@ -188,7 +187,6 @@ input:focus{border-color:var(--yellow)}
 <div class="cat-row"><div class="left"><span class="icon" style="background:#FFE4E6">🎮</span><div><b>Hiburan</b><br><small style="color:var(--muted)">Jajan, nongkrong, hobi</small></div></div><div style="text-align:right"><b id="totAktHiburan">Rp0</b><br><small style="color:var(--muted)">dari <span id="totAnggHiburan">Rp0</span></small></div></div>
 </div>
 </div>
-
 <div id="page-laporan" class="page">
 <h2 style="font-size:28px;font-weight:800">Laporan</h2><p style="color:var(--muted);font-size:13px">Rekening Koran • Cash Flow • Export tanpa print</p>
 <div class="card" style="margin-top:14px">
@@ -200,14 +198,12 @@ input:focus{border-color:var(--yellow)}
 </div>
 <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between"><h3>🧾 Rekening Koran</h3><b id="totalMutasi">Rp0</b></div><div style="margin-top:12px" id="listStatement"></div></div>
 </div>
-
 <div id="page-ai" class="page">
 <h2 style="font-size:28px;font-weight:800">Asisten AI ✦</h2><p style="color:var(--muted);font-size:13px">Ketik bebas, otomatis tercatat. Coba: <i>"makan 10 ribu cash"</i></p>
 <div class="card" style="margin-top:14px"><div class="chat-bubble"><b>Halo! 👋</b><br>Ketik contoh:<br>• <i>"makan siang 30rb cash"</i><br>• <i>"gaji satu juta lima ratus bca"</i><br>• <i>"belanja 50 ribu tunai"</i></div><div id="chatBox"></div>
 <div style="display:flex;gap:8px"><input id="chatInput" placeholder="makan 10 ribu cash..." style="margin:0"><button onclick="sendAI()" style="background:var(--navy);color:#fff;border:none;padding:13px 18px;border-radius:14px;cursor:pointer">➤</button></div>
 <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><span class="chip" onclick="quickAI('makan 10 ribu cash')">🍽️ Makan 10rb Cash</span><span class="chip" onclick="quickAI('belanja 50 ribu cash')">🛒 Belanja Cash</span><span class="chip" onclick="quickAI('gaji satu juta bca')">💰 Gaji BCA</span></div>
 </div></div>
-
 <div id="page-profil" class="page">
 <div class="card" style="text-align:center"><div style="width:70px;height:70px;background:linear-gradient(135deg,#002B5C,#00448C);border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD100" id="avatarBesar">U</div><h3 id="namaProfil" style="margin-top:10px">User</h3><p id="emailProfil" style="color:var(--muted)">-</p><p id="infoProfil" style="color:var(--muted);font-size:13px"></p><button class="btn" style="margin-top:14px;background:#FEE2E2;color:#E11D48" onclick="doLogout()">Logout</button></div>
 <div class="card" style="margin-top:12px"><small>GANTI NAMA TAMPILAN</small><input id="inputNama" placeholder="Nama"><button class="btn btn-yellow" onclick="saveNama()">Simpan</button></div>
@@ -224,7 +220,6 @@ input:focus{border-color:var(--yellow)}
 <button onclick="go('ai')" id="bn-ai"><span style="font-size:20px">✦</span>AI</button>
 </nav>
 </div>
-
 <div class="modal" id="modal"><div class="sheet">
 <h3 id="modalTitle">Tambah Transaksi</h3>
 <div class="toggle"><button id="btnKeluar" class="active" onclick="setTipe('pengeluaran')">Pengeluaran</button><button id="btnMasuk" onclick="setTipe('pemasukan')">Pemasukan</button></div>
